@@ -1,0 +1,1362 @@
+{
+  "schema_version": "3.0",
+  "stage": "01_metadata_forensics",
+  "generated_at_utc": "2026-12-30T14:40:16.340870+00:00",
+  "ontology": {
+    "outcome_and_design": "Multi-study human gingival scRNA-seq meta-atlas comparing periodontitis vs normal (primary) and gingivitis (confounded secondary), supporting pseudoreplication vs donor-level PyDESeq2, Harmony vs scVI scIB benchmarking, compositional shifts, and LIANA cell-cell communication.",
+    "primary_files": [
+      "data/raw/periodontitis_meta_atlas.h5ad",
+      "data/raw/manifest_sha256.json"
+    ],
+    "join_keys": {
+      "cell_to_library": "donor_id",
+      "library_to_patient": "true_patient_id",
+      "gene_key": "var.index (Ensembl ID)"
+    },
+    "unit_of_independence": "true_patient_id (N=31 patients; N=27 periodontitis vs normal) vs n=34 biopsy libraries vs n=105,918 cells"
+  },
+  "file_sha256": {
+    "path": "data/raw/periodontitis_meta_atlas.h5ad",
+    "expected_bytes": 705007195,
+    "actual_bytes": 705007195,
+    "sha256": "74ce0ce4ab2ba1c3a5002a5fcfb5fc6aa9e66a21bd86adee870c89b17c45744b",
+    "match": true
+  },
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 5,
+    "MINOR": 2
+  },
+  "blockers": [],
+  "warnings": [
+    {
+      "code": "HUANG_GINGIVITIS_COMPLETE_CONFOUNDING",
+      "severity": "MAJOR",
+      "message": "All 4 gingivitis patients originate solely from Huang (0 normal, 0 periodontitis). Modeling ~ Study + disease on 3 diseases is rank-deficient (rank=5 < p=6). Resolution: exclude gingivitis from primary DE testing and restrict to periodontitis vs normal."
+    },
+    {
+      "code": "CRYPTIC_MULTI_BIOPSY_PSEUDOREPLICATION",
+      "severity": "MAJOR",
+      "message": "Williams contains 5 periodontitis biopsy libraries from only 2 patients: PD161/PD161b (female, 34y, Hispanic or Latin, 10x 3' v3) and PD164/PD164b/PD164c (male, 45y, unknown ethnicity, 10x 3' v3). Naive donor_id yields n=34 (10 perio) instead of true N=31 (7 perio). Resolution: aggregate counts to true_patient_id before PyDESeq2 and donor permutation null."
+    },
+    {
+      "code": "RECIPROCAL_SEX_LABEL_SWAPS_CAETANO_HUANG",
+      "severity": "MAJOR",
+      "message": "4/29 labeled libraries show reciprocal molecular sex swaps (Williams 21/21 concordant; Caetano 35 rep F -> mol M [90.4% chrY_only], Caetano 37 rep M -> mol F [78.2% XIST_only]; Huang ATL02 rep M -> mol F [77.4% XIST_only], Huang ATL05 rep F -> mol M [85.8% chrY_only]). Disease phenotypes for Caetano 35 (Healthy 2, PC2=+19.31, 1.0% plasma) and Caetano 37 (Mild Periodontitis, PC2=-28.45, 4.7% plasma) remain biologically intact and match GEO GSE152042. Resolution: use sex_molecular in modeling and verify sensitivity in WilliamsOnly_N18 (100% concordant)."
+    },
+    {
+      "code": "MIXED_SEX_POOLED_LIBRARY_PAGELLA_5",
+      "severity": "MAJOR",
+      "message": "Pagella_GSE161267_GSM4904138 (Sample 5, normal, 348 cells, sex='unknown') contains 20.1% XIST_only AND 43.1% chrY_only cells (both=0.9%), confirming a mixed-sex pooled library that violates single-donor independence. Resolution: exclude Pagella_5 from single-donor pseudobulk DE (PerioVsNormal_N26_clean: 19 normal, 7 periodontitis)."
+    },
+    {
+      "code": "ASSAY_DISEASE_IMBALANCE",
+      "severity": "MAJOR",
+      "message": "10x 3' v2 vs v3 is imbalanced in periodontitis vs normal (N=26 clean true patients: v2 has 14 normal / 1 periodontitis; v3 has 5 normal / 6 periodontitis). Resolution: include assay covariate in primary model and run SharedStudies_N22 / WilliamsOnly_N18 sensitivity checks."
+    },
+    {
+      "code": "PAGELLA_ALL_NORMAL_LOW_DEPTH_MISSING_SEX",
+      "severity": "MINOR",
+      "message": "All 5 Pagella libraries are normal controls (10x 3' v2, is_primary_data=False) with reported sex='unknown' and lower cell counts (348\u20131,277 cells; Pagella_1 flagged on <20% UMI, <20% cells, and <70% genes). Molecular XIST/chrY resolves Pagella 1\u20134 as female and Pagella 5 as mixed-sex pool."
+    },
+    {
+      "code": "DUPLICATE_GENE_SYMBOLS_IN_VAR",
+      "severity": "MINOR",
+      "message": "var.index has 35,369 unique Ensembl IDs, but feature_name has 9 duplicate rows (9 symbols: ['ELFN2', 'GOLGA8M', 'LINC01115', 'LINC03021', 'LINC03023', 'LINC03025', 'MATR3', 'RAET1E-AS1', 'SPATA13']). Always key matrices on Ensembl IDs."
+    }
+  ],
+  "hierarchy": {
+    "n_cells": 105918,
+    "n_libraries": 34,
+    "n_true_patients": 31,
+    "patients_by_disease": {
+      "normal": 20,
+      "periodontitis": 7,
+      "gingivitis": 4
+    },
+    "libraries_by_disease": {
+      "normal": 20,
+      "periodontitis": 10,
+      "gingivitis": 4
+    },
+    "multi_biopsy_collapses": {
+      "Williams_PD161": [
+        "PD161",
+        "PD161b"
+      ],
+      "Williams_PD164": [
+        "PD164",
+        "PD164b",
+        "PD164c"
+      ]
+    },
+    "within_patient_contradictions": {}
+  },
+  "var_audit": {
+    "n_genes": 35369,
+    "unique_ensembl_ids": 35369,
+    "raw_var_index_parity": true,
+    "n_duplicate_feature_name_rows": 9,
+    "duplicate_feature_name_symbols": [
+      "ELFN2",
+      "GOLGA8M",
+      "LINC01115",
+      "LINC03021",
+      "LINC03023",
+      "LINC03025",
+      "MATR3",
+      "RAET1E-AS1",
+      "SPATA13"
+    ],
+    "n_mt_genes": 13,
+    "n_ribo_genes": 105,
+    "n_hb_genes": 9,
+    "n_ig_genes": 398
+  },
+  "obs_missingness_hygiene": {
+    "GSE": {
+      "explicit_na": 0,
+      "implicit_missing": 6587,
+      "whitespace_issues": 0,
+      "missing_pct": 6.22
+    },
+    "Tooth Type": {
+      "explicit_na": 0,
+      "implicit_missing": 52570,
+      "whitespace_issues": 0,
+      "missing_pct": 49.63
+    },
+    "Anterior vs Posterior": {
+      "explicit_na": 0,
+      "implicit_missing": 43684,
+      "whitespace_issues": 0,
+      "missing_pct": 41.24
+    },
+    "Tooth #/Region": {
+      "explicit_na": 0,
+      "implicit_missing": 43684,
+      "whitespace_issues": 0,
+      "missing_pct": 41.24
+    },
+    "sex_ontology_term_id": {
+      "explicit_na": 0,
+      "implicit_missing": 3130,
+      "whitespace_issues": 0,
+      "missing_pct": 2.96
+    },
+    "self_reported_ethnicity_ontology_term_id": {
+      "explicit_na": 0,
+      "implicit_missing": 67992,
+      "whitespace_issues": 0,
+      "missing_pct": 64.19
+    },
+    "sex": {
+      "explicit_na": 0,
+      "implicit_missing": 3130,
+      "whitespace_issues": 0,
+      "missing_pct": 2.96
+    },
+    "self_reported_ethnicity": {
+      "explicit_na": 0,
+      "implicit_missing": 67992,
+      "whitespace_issues": 0,
+      "missing_pct": 64.19
+    }
+  },
+  "scale_audit": {
+    "X": {
+      "label": "X",
+      "shape": [
+        105918,
+        35369
+      ],
+      "nnz": 138928204,
+      "sparsity_pct": 96.292,
+      "dtype": "float32",
+      "min_nonzero": 0.066334,
+      "max_nonzero": 9.111315,
+      "neg_count": 0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "exact_integer_fraction": 0.0,
+      "zero_sum_cells": 0,
+      "zero_sum_genes": 4562,
+      "is_raw_integer_counts": false
+    },
+    "raw.X": {
+      "label": "raw.X",
+      "shape": [
+        105918,
+        35369
+      ],
+      "nnz": 138928204,
+      "sparsity_pct": 96.292,
+      "dtype": "float32",
+      "min_nonzero": 1.0,
+      "max_nonzero": 58299.0,
+      "neg_count": 0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "exact_integer_fraction": 1.0,
+      "zero_sum_cells": 0,
+      "zero_sum_genes": 4562,
+      "is_raw_integer_counts": true
+    }
+  },
+  "sex_check": {
+    "n_labeled": 29,
+    "n_concordant": 25,
+    "n_discordant": 4,
+    "n_mixed_sex_pools": 1,
+    "swapped_libraries": [
+      {
+        "donor_id": "Caetano_GSE152042_GSM4600897",
+        "Study": "Caetano",
+        "Sample_ID": "35",
+        "disease": "normal",
+        "sex_reported": "female",
+        "sex_molecular": "male",
+        "pct_xist_only": 0.07,
+        "pct_chry_only": 90.39,
+        "xist_log1p_cpm": 0.117,
+        "chry_log1p_cpm": 6.395
+      },
+      {
+        "donor_id": "Caetano_GSE152042_GSM4600898",
+        "Study": "Caetano",
+        "Sample_ID": "37",
+        "disease": "periodontitis",
+        "sex_reported": "male",
+        "sex_molecular": "female",
+        "pct_xist_only": 78.22,
+        "pct_chry_only": 0.03,
+        "xist_log1p_cpm": 6.233,
+        "chry_log1p_cpm": 0.119
+      },
+      {
+        "donor_id": "Huang_ATL02",
+        "Study": "Huang",
+        "Sample_ID": "ATL02",
+        "disease": "gingivitis",
+        "sex_reported": "male",
+        "sex_molecular": "female",
+        "pct_xist_only": 77.41,
+        "pct_chry_only": 0.1,
+        "xist_log1p_cpm": 6.046,
+        "chry_log1p_cpm": 0.518
+      },
+      {
+        "donor_id": "Huang_ATL05",
+        "Study": "Huang",
+        "Sample_ID": "ATL05",
+        "disease": "gingivitis",
+        "sex_reported": "female",
+        "sex_molecular": "male",
+        "pct_xist_only": 0.0,
+        "pct_chry_only": 85.83,
+        "xist_log1p_cpm": 0.0,
+        "chry_log1p_cpm": 6.296
+      }
+    ],
+    "mixed_sex_pools": [
+      {
+        "donor_id": "Pagella_GSE161267_GSM4904138",
+        "Study": "Pagella",
+        "Sample_ID": "5",
+        "disease": "normal",
+        "n_cells": 348,
+        "pct_xist_only": 20.11,
+        "pct_chry_only": 43.1,
+        "pct_both_xy": 0.86,
+        "xist_log1p_cpm": 4.48,
+        "chry_log1p_cpm": 6.459
+      }
+    ],
+    "pagella_inferred": [
+      {
+        "donor_id": "Pagella_GSE161267_GSM4904134",
+        "Sample_ID": "1",
+        "sex_molecular": "female",
+        "pct_xist_only": 20.75,
+        "pct_chry_only": 0.0,
+        "xist_log1p_cpm": 5.766,
+        "chry_log1p_cpm": 0.0
+      },
+      {
+        "donor_id": "Pagella_GSE161267_GSM4904135",
+        "Sample_ID": "2",
+        "sex_molecular": "female",
+        "pct_xist_only": 33.05,
+        "pct_chry_only": 0.0,
+        "xist_log1p_cpm": 6.1,
+        "chry_log1p_cpm": 0.0
+      },
+      {
+        "donor_id": "Pagella_GSE161267_GSM4904136",
+        "Sample_ID": "3",
+        "sex_molecular": "female",
+        "pct_xist_only": 58.5,
+        "pct_chry_only": 0.0,
+        "xist_log1p_cpm": 5.674,
+        "chry_log1p_cpm": 0.0
+      },
+      {
+        "donor_id": "Pagella_GSE161267_GSM4904137",
+        "Sample_ID": "4",
+        "sex_molecular": "female",
+        "pct_xist_only": 48.86,
+        "pct_chry_only": 0.0,
+        "xist_log1p_cpm": 5.073,
+        "chry_log1p_cpm": 0.0
+      },
+      {
+        "donor_id": "Pagella_GSE161267_GSM4904138",
+        "Sample_ID": "5",
+        "sex_molecular": "mixed_sex_pool",
+        "pct_xist_only": 20.11,
+        "pct_chry_only": 43.1,
+        "xist_log1p_cpm": 4.48,
+        "chry_log1p_cpm": 6.459
+      }
+    ]
+  },
+  "cryptic_duplicate_check": {
+    "between_patient_pearson_median": 0.7217,
+    "between_patient_pearson_max": 0.9433,
+    "within_patient_pairs": [
+      {
+        "lib_a": "PD161",
+        "lib_b": "PD161b",
+        "study_a": "Williams",
+        "study_b": "Williams",
+        "same_patient": true,
+        "pearson_r": 0.9017
+      },
+      {
+        "lib_a": "PD164",
+        "lib_b": "PD164b",
+        "study_a": "Williams",
+        "study_b": "Williams",
+        "same_patient": true,
+        "pearson_r": 0.8973
+      },
+      {
+        "lib_a": "PD164",
+        "lib_b": "PD164c",
+        "study_a": "Williams",
+        "study_b": "Williams",
+        "same_patient": true,
+        "pearson_r": 0.8797
+      },
+      {
+        "lib_a": "PD164b",
+        "lib_b": "PD164c",
+        "study_a": "Williams",
+        "study_b": "Williams",
+        "same_patient": true,
+        "pearson_r": 0.7489
+      }
+    ],
+    "top_pairs": [
+      {
+        "lib_a": "PD153",
+        "lib_b": "PD161b",
+        "study_a": "Williams",
+        "study_b": "Williams",
+        "same_patient": false,
+        "pearson_r": 0.9433
+      },
+      {
+        "lib_a": "GM136",
+        "lib_b": "GM148",
+        "study_a": "Williams",
+        "study_b": "Williams",
+        "same_patient": false,
+        "pearson_r": 0.9385
+      },
+      {
+        "lib_a": "GM136",
+        "lib_b": "GM144",
+        "study_a": "Williams",
+        "study_b": "Williams",
+        "same_patient": false,
+        "pearson_r": 0.9344
+      },
+      {
+        "lib_a": "GM147",
+        "lib_b": "GM242",
+        "study_a": "Williams",
+        "study_b": "Williams",
+        "same_patient": false,
+        "pearson_r": 0.9319
+      },
+      {
+        "lib_a": "ATL03",
+        "lib_b": "ATL05",
+        "study_a": "Huang",
+        "study_b": "Huang",
+        "same_patient": false,
+        "pearson_r": 0.9306
+      },
+      {
+        "lib_a": "GM144",
+        "lib_b": "GM183",
+        "study_a": "Williams",
+        "study_b": "Williams",
+        "same_patient": false,
+        "pearson_r": 0.925
+      },
+      {
+        "lib_a": "GM144",
+        "lib_b": "GM242",
+        "study_a": "Williams",
+        "study_b": "Williams",
+        "same_patient": false,
+        "pearson_r": 0.9227
+      },
+      {
+        "lib_a": "GM147",
+        "lib_b": "GM148",
+        "study_a": "Williams",
+        "study_b": "Williams",
+        "same_patient": false,
+        "pearson_r": 0.9227
+      },
+      {
+        "lib_a": "GM136",
+        "lib_b": "GM242",
+        "study_a": "Williams",
+        "study_b": "Williams",
+        "same_patient": false,
+        "pearson_r": 0.9214
+      },
+      {
+        "lib_a": "GM144",
+        "lib_b": "GM147",
+        "study_a": "Williams",
+        "study_b": "Williams",
+        "same_patient": false,
+        "pearson_r": 0.9198
+      },
+      {
+        "lib_a": "GM148",
+        "lib_b": "GM242",
+        "study_a": "Williams",
+        "study_b": "Williams",
+        "same_patient": false,
+        "pearson_r": 0.9186
+      },
+      {
+        "lib_a": "GM183",
+        "lib_b": "GM242",
+        "study_a": "Williams",
+        "study_b": "Williams",
+        "same_patient": false,
+        "pearson_r": 0.9181
+      }
+    ]
+  },
+  "study_cell_qc": {
+    "Caetano": {
+      "n_cells": 10063,
+      "umi_q5": 1259.3,
+      "umi_median": 7535.0,
+      "umi_q95": 25850.6,
+      "genes_median": 1796.0,
+      "pct_mt_median": 5.93,
+      "pct_mt_q95": 12.72,
+      "pct_mt_max": 15.02,
+      "pct_ig_median": 0.15,
+      "n_cells_mt_mad5": 0,
+      "n_cells_umi_mad5": 0
+    },
+    "Huang": {
+      "n_cells": 6587,
+      "umi_q5": 734.3,
+      "umi_median": 4059.0,
+      "umi_q95": 26505.8,
+      "genes_median": 1542.0,
+      "pct_mt_median": 4.51,
+      "pct_mt_q95": 10.71,
+      "pct_mt_max": 15.18,
+      "pct_ig_median": 0.0,
+      "n_cells_mt_mad5": 0,
+      "n_cells_umi_mad5": 0
+    },
+    "Pagella": {
+      "n_cells": 3130,
+      "umi_q5": 538.0,
+      "umi_median": 1599.5,
+      "umi_q95": 20629.6,
+      "genes_median": 737.5,
+      "pct_mt_median": 3.68,
+      "pct_mt_q95": 8.23,
+      "pct_mt_max": 15.11,
+      "pct_ig_median": 0.05,
+      "n_cells_mt_mad5": 26,
+      "n_cells_umi_mad5": 0
+    },
+    "Williams": {
+      "n_cells": 86138,
+      "umi_q5": 604.0,
+      "umi_median": 2093.0,
+      "umi_q95": 11236.6,
+      "genes_median": 905.0,
+      "pct_mt_median": 4.9,
+      "pct_mt_q95": 12.19,
+      "pct_mt_max": 15.74,
+      "pct_ig_median": 0.1,
+      "n_cells_mt_mad5": 0,
+      "n_cells_umi_mad5": 0
+    }
+  },
+  "qc_vs_disease_N27": {
+    "n_cells": {
+      "normal_median": 2564.5,
+      "periodontitis_median": 3631.0,
+      "mannwhitney_u": 96.0,
+      "p_value": 0.16185,
+      "rank_biserial_r": 0.371
+    },
+    "total_umi": {
+      "normal_median": 9197065.0,
+      "periodontitis_median": 28712296.0,
+      "mannwhitney_u": 109.0,
+      "p_value": 0.03076,
+      "rank_biserial_r": 0.557
+    },
+    "median_umi_per_cell": {
+      "normal_median": 2293.5,
+      "periodontitis_median": 3194.5,
+      "mannwhitney_u": 94.0,
+      "p_value": 0.19843,
+      "rank_biserial_r": 0.343
+    },
+    "median_genes_per_cell": {
+      "normal_median": 991.5,
+      "periodontitis_median": 1244.0,
+      "mannwhitney_u": 82.0,
+      "p_value": 0.53324,
+      "rank_biserial_r": 0.171
+    },
+    "median_pct_mt": {
+      "normal_median": 4.045,
+      "periodontitis_median": 6.02,
+      "mannwhitney_u": 77.0,
+      "p_value": 0.72525,
+      "rank_biserial_r": 0.1
+    },
+    "median_pct_ribo": {
+      "normal_median": 18.88,
+      "periodontitis_median": 14.4233,
+      "mannwhitney_u": 22.0,
+      "p_value": 0.0063,
+      "rank_biserial_r": -0.686
+    },
+    "median_pct_ig": {
+      "normal_median": 0.0,
+      "periodontitis_median": 0.15,
+      "mannwhitney_u": 121.5,
+      "p_value": 0.00347,
+      "rank_biserial_r": 0.736
+    },
+    "plasma_cell_frac": {
+      "normal_median": 0.024,
+      "periodontitis_median": 0.1139,
+      "mannwhitney_u": 129.0,
+      "p_value": 0.00041,
+      "rank_biserial_r": 0.843
+    }
+  },
+  "confounding_tests": [
+    {
+      "cohort": "Full_N31",
+      "var1": "Study",
+      "var2": "disease",
+      "test": "MC_chi2_perm(5000)",
+      "p_value": 0.0003999200159968006,
+      "p_asymptotic": 5.550619544714546e-06,
+      "chi2": 34.432142857142864,
+      "dof": 6,
+      "cramers_v": 0.7452228813295677,
+      "n": 31
+    },
+    {
+      "cohort": "Full_N31",
+      "var1": "assay",
+      "var2": "disease",
+      "test": "MC_chi2_perm(5000)",
+      "p_value": 0.0009998000399920016,
+      "p_asymptotic": 0.0018806908966585623,
+      "chi2": 12.552232142857143,
+      "dof": 2,
+      "cramers_v": 0.6363259497189426,
+      "n": 31
+    },
+    {
+      "cohort": "Full_N31",
+      "var1": "sex_inferred",
+      "var2": "disease",
+      "test": "MC_chi2_perm(5000)",
+      "p_value": 0.7564487102579485,
+      "p_asymptotic": 0.773658288945857,
+      "chi2": 1.7935714285714286,
+      "dof": 4,
+      "cramers_v": 0.17008401285415226,
+      "n": 31
+    },
+    {
+      "cohort": "Full_N31",
+      "var1": "is_primary_data",
+      "var2": "disease",
+      "test": "MC_chi2_perm(5000)",
+      "p_value": 0.0013997200559888023,
+      "p_asymptotic": 0.0016621867701443074,
+      "chi2": 12.799242424242426,
+      "dof": 2,
+      "cramers_v": 0.642556447231516,
+      "n": 31
+    },
+    {
+      "cohort": "PerioVsNormal_N27",
+      "var1": "Study",
+      "var2": "disease",
+      "test": "MC_chi2_perm(5000)",
+      "p_value": 0.23115376924615078,
+      "p_asymptotic": 0.224328707821211,
+      "chi2": 2.9892857142857143,
+      "dof": 2,
+      "cramers_v": 0.3327375628243462,
+      "n": 27
+    },
+    {
+      "cohort": "PerioVsNormal_N27",
+      "var1": "assay",
+      "var2": "disease",
+      "test": "Fisher_exact",
+      "p_value": 0.008695652173913044,
+      "chi2": 7.917004870129871,
+      "dof": 1,
+      "cramers_v": 0.5415001409024771,
+      "n": 27
+    },
+    {
+      "cohort": "PerioVsNormal_N27",
+      "var1": "sex_inferred",
+      "var2": "disease",
+      "test": "MC_chi2_perm(5000)",
+      "p_value": 0.7320535892821436,
+      "p_asymptotic": 0.5955299655744235,
+      "chi2": 1.0366071428571428,
+      "dof": 2,
+      "cramers_v": 0.19594095320493146,
+      "n": 27
+    },
+    {
+      "cohort": "PerioVsNormal_N26_clean",
+      "var1": "Study",
+      "var2": "disease",
+      "test": "MC_chi2_perm(5000)",
+      "p_value": 0.34273145370925817,
+      "p_asymptotic": 0.2776102364320788,
+      "chi2": 2.563074352548037,
+      "dof": 2,
+      "cramers_v": 0.31397417535572747,
+      "n": 26
+    },
+    {
+      "cohort": "PerioVsNormal_N26_clean",
+      "var1": "assay",
+      "var2": "disease",
+      "test": "Fisher_exact",
+      "p_value": 0.02081939799331104,
+      "chi2": 7.394212804739119,
+      "dof": 1,
+      "cramers_v": 0.5332849146397016,
+      "n": 26
+    },
+    {
+      "cohort": "PerioVsNormal_N26_clean",
+      "var1": "sex_inferred",
+      "var2": "disease",
+      "test": "Fisher_exact",
+      "p_value": 0.6352934022499239,
+      "chi2": 0.6570593149540518,
+      "dof": 1,
+      "cramers_v": 0.158970161079422,
+      "n": 26
+    },
+    {
+      "cohort": "SharedStudies_N22",
+      "var1": "Study",
+      "var2": "disease",
+      "test": "Fisher_exact",
+      "p_value": 0.5645933014354069,
+      "chi2": 0.7449735449735448,
+      "dof": 1,
+      "cramers_v": 0.18401748249129443,
+      "n": 22
+    },
+    {
+      "cohort": "SharedStudies_N22",
+      "var1": "assay",
+      "var2": "disease",
+      "test": "Fisher_exact",
+      "p_value": 0.06346749226006193,
+      "chi2": 5.238095238095238,
+      "dof": 1,
+      "cramers_v": 0.4879500364742666,
+      "n": 22
+    },
+    {
+      "cohort": "SharedStudies_N22",
+      "var1": "sex_inferred",
+      "var2": "disease",
+      "test": "Fisher_exact",
+      "p_value": 1.0,
+      "chi2": 0.18707482993197272,
+      "dof": 1,
+      "cramers_v": 0.09221388919541468,
+      "n": 22
+    },
+    {
+      "cohort": "WilliamsOnly_N18",
+      "var1": "assay",
+      "var2": "disease",
+      "test": "Fisher_exact",
+      "p_value": 0.04738562091503268,
+      "chi2": 4.923476523476522,
+      "dof": 1,
+      "cramers_v": 0.5229975846277624,
+      "n": 18
+    },
+    {
+      "cohort": "WilliamsOnly_N18",
+      "var1": "sex_inferred",
+      "var2": "disease",
+      "test": "Fisher_exact",
+      "p_value": 0.5827497665732958,
+      "chi2": 0.5155029585798817,
+      "dof": 1,
+      "cramers_v": 0.16923076923076924,
+      "n": 18
+    },
+    {
+      "cohort": "WilliamsOnly_N18",
+      "var1": "sex_inferred",
+      "var2": "assay",
+      "test": "Fisher_exact",
+      "p_value": 0.04738562091503268,
+      "chi2": 4.923476523476522,
+      "dof": 1,
+      "cramers_v": 0.5229975846277624,
+      "n": 18
+    }
+  ],
+  "design_rank_and_vif": [
+    {
+      "cohort": "Full_N31_3disease",
+      "formula": "~ Study + disease",
+      "n_units": 31,
+      "n_params_p": 6,
+      "matrix_rank": 5,
+      "full_rank": false,
+      "condition_number": "inf",
+      "max_vif": null,
+      "vifs_json": "{\"Study_Huang\": null, \"Study_Pagella\": null, \"Study_Williams\": null, \"disease_normal\": null, \"disease_periodontitis\": null}"
+    },
+    {
+      "cohort": "Full_N31_3disease",
+      "formula": "~ assay + disease",
+      "n_units": 31,
+      "n_params_p": 4,
+      "matrix_rank": 4,
+      "full_rank": true,
+      "condition_number": 7.85,
+      "max_vif": 2.995,
+      "vifs_json": "{\"assay_10x 3' v3\": 1.68, \"disease_normal\": 2.995, \"disease_periodontitis\": 2.153}"
+    },
+    {
+      "cohort": "Full_N31_3disease",
+      "formula": "~ Study + assay + disease",
+      "n_units": 31,
+      "n_params_p": 7,
+      "matrix_rank": 6,
+      "full_rank": false,
+      "condition_number": "inf",
+      "max_vif": null,
+      "vifs_json": "{\"Study_Huang\": null, \"Study_Pagella\": null, \"Study_Williams\": null, \"assay_10x 3' v3\": null, \"disease_normal\": null, \"disease_periodontitis\": null}"
+    },
+    {
+      "cohort": "PerioVsNormal_N27",
+      "formula": "~ disease",
+      "n_units": 27,
+      "n_params_p": 2,
+      "matrix_rank": 2,
+      "full_rank": true,
+      "condition_number": 2.47,
+      "max_vif": 1.0,
+      "vifs_json": "{\"disease_periodontitis\": 1.0}"
+    },
+    {
+      "cohort": "PerioVsNormal_N27",
+      "formula": "~ assay + disease",
+      "n_units": 27,
+      "n_params_p": 3,
+      "matrix_rank": 3,
+      "full_rank": true,
+      "condition_number": 3.68,
+      "max_vif": 1.415,
+      "vifs_json": "{\"assay_10x 3' v3\": 1.415, \"disease_periodontitis\": 1.415}"
+    },
+    {
+      "cohort": "PerioVsNormal_N27",
+      "formula": "~ Study + disease",
+      "n_units": 27,
+      "n_params_p": 4,
+      "matrix_rank": 4,
+      "full_rank": true,
+      "condition_number": 6.55,
+      "max_vif": 2.054,
+      "vifs_json": "{\"Study_Pagella\": 2.054, \"Study_Williams\": 1.898, \"disease_periodontitis\": 1.124}"
+    },
+    {
+      "cohort": "PerioVsNormal_N27",
+      "formula": "~ Study + assay + disease",
+      "n_units": 27,
+      "n_params_p": 5,
+      "matrix_rank": 5,
+      "full_rank": true,
+      "condition_number": 8.53,
+      "max_vif": 2.786,
+      "vifs_json": "{\"Study_Pagella\": 2.786, \"Study_Williams\": 2.366, \"assay_10x 3' v3\": 1.939, \"disease_periodontitis\": 1.431}"
+    },
+    {
+      "cohort": "PerioVsNormal_N27",
+      "formula": "~ sex_inferred + assay + disease",
+      "n_units": 27,
+      "n_params_p": 5,
+      "matrix_rank": 5,
+      "full_rank": true,
+      "condition_number": 6.5,
+      "max_vif": 2.373,
+      "vifs_json": "{\"sex_inferred_male\": 1.724, \"sex_inferred_mixed_sex_pool\": 1.03, \"assay_10x 3' v3\": 2.373, \"disease_periodontitis\": 1.509}"
+    },
+    {
+      "cohort": "PerioVsNormal_N26_clean",
+      "formula": "~ disease",
+      "n_units": 26,
+      "n_params_p": 2,
+      "matrix_rank": 2,
+      "full_rank": true,
+      "condition_number": 2.45,
+      "max_vif": 1.0,
+      "vifs_json": "{\"disease_periodontitis\": 1.0}"
+    },
+    {
+      "cohort": "PerioVsNormal_N26_clean",
+      "formula": "~ assay + disease",
+      "n_units": 26,
+      "n_params_p": 3,
+      "matrix_rank": 3,
+      "full_rank": true,
+      "condition_number": 3.64,
+      "max_vif": 1.397,
+      "vifs_json": "{\"assay_10x 3' v3\": 1.397, \"disease_periodontitis\": 1.397}"
+    },
+    {
+      "cohort": "PerioVsNormal_N26_clean",
+      "formula": "~ Study + disease",
+      "n_units": 26,
+      "n_params_p": 4,
+      "matrix_rank": 4,
+      "full_rank": true,
+      "condition_number": 6.57,
+      "max_vif": 1.876,
+      "vifs_json": "{\"Study_Pagella\": 1.876, \"Study_Williams\": 1.752, \"disease_periodontitis\": 1.109}"
+    },
+    {
+      "cohort": "PerioVsNormal_N26_clean",
+      "formula": "~ Study + assay + disease",
+      "n_units": 26,
+      "n_params_p": 5,
+      "matrix_rank": 5,
+      "full_rank": true,
+      "condition_number": 8.53,
+      "max_vif": 2.484,
+      "vifs_json": "{\"Study_Pagella\": 2.484, \"Study_Williams\": 2.184, \"assay_10x 3' v3\": 1.888, \"disease_periodontitis\": 1.412}"
+    },
+    {
+      "cohort": "PerioVsNormal_N26_clean",
+      "formula": "~ sex_inferred + assay + disease",
+      "n_units": 26,
+      "n_params_p": 4,
+      "matrix_rank": 4,
+      "full_rank": true,
+      "condition_number": 4.99,
+      "max_vif": 2.311,
+      "vifs_json": "{\"sex_inferred_male\": 1.696, \"assay_10x 3' v3\": 2.311, \"disease_periodontitis\": 1.489}"
+    },
+    {
+      "cohort": "SharedStudies_N22",
+      "formula": "~ disease",
+      "n_units": 22,
+      "n_params_p": 2,
+      "matrix_rank": 2,
+      "full_rank": true,
+      "condition_number": 2.42,
+      "max_vif": 1.0,
+      "vifs_json": "{\"disease_periodontitis\": 1.0}"
+    },
+    {
+      "cohort": "SharedStudies_N22",
+      "formula": "~ Study + disease",
+      "n_units": 22,
+      "n_params_p": 3,
+      "matrix_rank": 3,
+      "full_rank": true,
+      "condition_number": 4.98,
+      "max_vif": 1.035,
+      "vifs_json": "{\"Study_Williams\": 1.035, \"disease_periodontitis\": 1.035}"
+    },
+    {
+      "cohort": "SharedStudies_N22",
+      "formula": "~ assay + disease",
+      "n_units": 22,
+      "n_params_p": 3,
+      "matrix_rank": 3,
+      "full_rank": true,
+      "condition_number": 3.53,
+      "max_vif": 1.313,
+      "vifs_json": "{\"assay_10x 3' v3\": 1.313, \"disease_periodontitis\": 1.312}"
+    },
+    {
+      "cohort": "SharedStudies_N22",
+      "formula": "~ Study + assay + disease",
+      "n_units": 22,
+      "n_params_p": 4,
+      "matrix_rank": 4,
+      "full_rank": true,
+      "condition_number": 6.62,
+      "max_vif": 1.636,
+      "vifs_json": "{\"Study_Williams\": 1.29, \"assay_10x 3' v3\": 1.636, \"disease_periodontitis\": 1.317}"
+    },
+    {
+      "cohort": "SharedStudies_N22",
+      "formula": "~ sex_inferred + assay + disease",
+      "n_units": 22,
+      "n_params_p": 4,
+      "matrix_rank": 4,
+      "full_rank": true,
+      "condition_number": 4.85,
+      "max_vif": 2.053,
+      "vifs_json": "{\"sex_inferred_male\": 1.577, \"assay_10x 3' v3\": 2.053, \"disease_periodontitis\": 1.405}"
+    },
+    {
+      "cohort": "WilliamsOnly_N18",
+      "formula": "~ disease",
+      "n_units": 18,
+      "n_params_p": 2,
+      "matrix_rank": 2,
+      "full_rank": true,
+      "condition_number": 2.44,
+      "max_vif": 1.0,
+      "vifs_json": "{\"disease_periodontitis\": 1.0}"
+    },
+    {
+      "cohort": "WilliamsOnly_N18",
+      "formula": "~ assay + disease",
+      "n_units": 18,
+      "n_params_p": 3,
+      "matrix_rank": 3,
+      "full_rank": true,
+      "condition_number": 3.56,
+      "max_vif": 1.377,
+      "vifs_json": "{\"assay_10x 3' v3\": 1.377, \"disease_periodontitis\": 1.377}"
+    },
+    {
+      "cohort": "WilliamsOnly_N18",
+      "formula": "~ sex_inferred + disease",
+      "n_units": 18,
+      "n_params_p": 3,
+      "matrix_rank": 3,
+      "full_rank": true,
+      "condition_number": 2.67,
+      "max_vif": 1.029,
+      "vifs_json": "{\"sex_inferred_male\": 1.029, \"disease_periodontitis\": 1.029}"
+    },
+    {
+      "cohort": "NaiveLibrary_n30",
+      "formula": "~ Study + assay + disease",
+      "n_units": 30,
+      "n_params_p": 5,
+      "matrix_rank": 5,
+      "full_rank": true,
+      "condition_number": 9.03,
+      "max_vif": 2.683,
+      "vifs_json": "{\"Study_Pagella\": 2.683, \"Study_Williams\": 2.268, \"assay_10x 3' v3\": 2.116, \"disease_periodontitis\": 1.663}"
+    }
+  ],
+  "pca_variance_drivers": {
+    "PC1": {
+      "explained_variance_pct": 29.32,
+      "drivers_r2": {
+        "Study": 0.642,
+        "assay": 0.22,
+        "disease": 0.519,
+        "sex_inferred": 0.131,
+        "log10_n_cells": 0.008,
+        "log10_total_umi": 0.068,
+        "median_pct_mt": 0.017,
+        "median_pct_ig": 0.244,
+        "plasma_cell_frac": 0.296
+      }
+    },
+    "PC2": {
+      "explained_variance_pct": 17.34,
+      "drivers_r2": {
+        "Study": 0.357,
+        "assay": 0.08,
+        "disease": 0.759,
+        "sex_inferred": 0.045,
+        "log10_n_cells": 0.095,
+        "log10_total_umi": 0.082,
+        "median_pct_mt": 0.002,
+        "median_pct_ig": 0.154,
+        "plasma_cell_frac": 0.349
+      }
+    },
+    "PC3": {
+      "explained_variance_pct": 10.83,
+      "drivers_r2": {
+        "Study": 0.543,
+        "assay": 0.26,
+        "disease": 0.086,
+        "sex_inferred": 0.099,
+        "log10_n_cells": 0.11,
+        "log10_total_umi": 0.202,
+        "median_pct_mt": 0.18,
+        "median_pct_ig": 0.117,
+        "plasma_cell_frac": 0.069
+      }
+    },
+    "PC4": {
+      "explained_variance_pct": 7.16,
+      "drivers_r2": {
+        "Study": 0.081,
+        "assay": 0.011,
+        "disease": 0.055,
+        "sex_inferred": 0.203,
+        "log10_n_cells": 0.14,
+        "log10_total_umi": 0.172,
+        "median_pct_mt": 0.029,
+        "median_pct_ig": 0.002,
+        "plasma_cell_frac": 0.061
+      }
+    },
+    "PC5": {
+      "explained_variance_pct": 5.35,
+      "drivers_r2": {
+        "Study": 0.394,
+        "assay": 0.115,
+        "disease": 0.117,
+        "sex_inferred": 0.03,
+        "log10_n_cells": 0.019,
+        "log10_total_umi": 0.0,
+        "median_pct_mt": 0.074,
+        "median_pct_ig": 0.028,
+        "plasma_cell_frac": 0.038
+      }
+    }
+  },
+  "pc_loadings": {
+    "PC1": {
+      "top_positive": [
+        {
+          "gene": "LHFPL6",
+          "loading": 0.0401
+        },
+        {
+          "gene": "PTPRG",
+          "loading": 0.0398
+        },
+        {
+          "gene": "TMEM47",
+          "loading": 0.0396
+        },
+        {
+          "gene": "LAMB2",
+          "loading": 0.0396
+        },
+        {
+          "gene": "SERPING1",
+          "loading": 0.0392
+        },
+        {
+          "gene": "PLPP1",
+          "loading": 0.0392
+        },
+        {
+          "gene": "LDB2",
+          "loading": 0.0391
+        },
+        {
+          "gene": "NOTCH4",
+          "loading": 0.0391
+        },
+        {
+          "gene": "NHERF2",
+          "loading": 0.039
+        },
+        {
+          "gene": "PMP22",
+          "loading": 0.0389
+        }
+      ],
+      "top_negative": [
+        {
+          "gene": "BLNK",
+          "loading": -0.0294
+        },
+        {
+          "gene": "RALGPS2",
+          "loading": -0.028
+        },
+        {
+          "gene": "SYTL1",
+          "loading": -0.0279
+        },
+        {
+          "gene": "TMEM238",
+          "loading": -0.0267
+        },
+        {
+          "gene": "HOOK1",
+          "loading": -0.0263
+        },
+        {
+          "gene": "IFNG-AS1",
+          "loading": -0.0263
+        },
+        {
+          "gene": "RASSF6",
+          "loading": -0.0259
+        },
+        {
+          "gene": "H1-2",
+          "loading": -0.0256
+        },
+        {
+          "gene": "H1-3",
+          "loading": -0.0252
+        },
+        {
+          "gene": "H1-5",
+          "loading": -0.0248
+        }
+      ]
+    },
+    "PC2": {
+      "top_positive": [
+        {
+          "gene": "CBR3",
+          "loading": 0.0499
+        },
+        {
+          "gene": "TINCR",
+          "loading": 0.0497
+        },
+        {
+          "gene": "C19orf33",
+          "loading": 0.0488
+        },
+        {
+          "gene": "MT1X",
+          "loading": 0.0487
+        },
+        {
+          "gene": "STAP2",
+          "loading": 0.0484
+        },
+        {
+          "gene": "SOX15",
+          "loading": 0.0478
+        },
+        {
+          "gene": "KRT8",
+          "loading": 0.0473
+        },
+        {
+          "gene": "CBR1",
+          "loading": 0.0469
+        },
+        {
+          "gene": "SERTAD4",
+          "loading": 0.0468
+        },
+        {
+          "gene": "PTPRF",
+          "loading": 0.0465
+        }
+      ],
+      "top_negative": [
+        {
+          "gene": "XBP1",
+          "loading": -0.0475
+        },
+        {
+          "gene": "TENT5C",
+          "loading": -0.0473
+        },
+        {
+          "gene": "DNAAF1",
+          "loading": -0.0467
+        },
+        {
+          "gene": "DUSP5",
+          "loading": -0.0461
+        },
+        {
+          "gene": "TXNDC5",
+          "loading": -0.0452
+        },
+        {
+          "gene": "BRSK1",
+          "loading": -0.0451
+        },
+        {
+          "gene": "LINC02362",
+          "loading": -0.0434
+        },
+        {
+          "gene": "LINC03034",
+          "loading": -0.0432
+        },
+        {
+          "gene": "DERL3",
+          "loading": -0.0431
+        },
+        {
+          "gene": "IGLV2-14",
+          "loading": -0.0426
+        }
+      ]
+    }
+  },
+  "outlier_audit": {
+    "n_flagged_libraries": 5,
+    "flagged_libraries": [
+      {
+        "donor_id": "Caetano_GSE152042_GSM4600896",
+        "Sample_ID": "33",
+        "Study": "Caetano",
+        "disease": "normal",
+        "n_cells": 375,
+        "total_umi": 4847706,
+        "detected_genes_pb": 21044,
+        "PC1_mad_z": -0.983,
+        "PC2_mad_z": -0.358,
+        "flag_low_depth_20pct": false,
+        "flag_low_cells_20pct": true,
+        "flag_low_genes_70pct": false,
+        "flag_pca_mad5": false
+      },
+      {
+        "donor_id": "Pagella_GSE161267_GSM4904134",
+        "Sample_ID": "1",
+        "Study": "Pagella",
+        "disease": "normal",
+        "n_cells": 477,
+        "total_umi": 530957,
+        "detected_genes_pb": 14761,
+        "PC1_mad_z": -0.882,
+        "PC2_mad_z": 0.716,
+        "flag_low_depth_20pct": true,
+        "flag_low_cells_20pct": true,
+        "flag_low_genes_70pct": true,
+        "flag_pca_mad5": false
+      },
+      {
+        "donor_id": "Pagella_GSE161267_GSM4904135",
+        "Sample_ID": "2",
+        "Study": "Pagella",
+        "disease": "normal",
+        "n_cells": 587,
+        "total_umi": 852029,
+        "detected_genes_pb": 16507,
+        "PC1_mad_z": 0.369,
+        "PC2_mad_z": 0.796,
+        "flag_low_depth_20pct": true,
+        "flag_low_cells_20pct": false,
+        "flag_low_genes_70pct": false,
+        "flag_pca_mad5": false
+      },
+      {
+        "donor_id": "Pagella_GSE161267_GSM4904136",
+        "Sample_ID": "3",
+        "Study": "Pagella",
+        "disease": "normal",
+        "n_cells": 441,
+        "total_umi": 2211403,
+        "detected_genes_pb": 17572,
+        "PC1_mad_z": 0.396,
+        "PC2_mad_z": -0.112,
+        "flag_low_depth_20pct": false,
+        "flag_low_cells_20pct": true,
+        "flag_low_genes_70pct": false,
+        "flag_pca_mad5": false
+      },
+      {
+        "donor_id": "Pagella_GSE161267_GSM4904138",
+        "Sample_ID": "5",
+        "Study": "Pagella",
+        "disease": "normal",
+        "n_cells": 348,
+        "total_umi": 1168944,
+        "detected_genes_pb": 17429,
+        "PC1_mad_z": 0.678,
+        "PC2_mad_z": -0.332,
+        "flag_low_depth_20pct": true,
+        "flag_low_cells_20pct": true,
+        "flag_low_genes_70pct": false,
+        "flag_pca_mad5": false
+      }
+    ],
+    "thresholds": {
+      "low_depth_20pct_umi": 2067116.1,
+      "low_cells_20pct": 547.8,
+      "low_genes_70pct": 15269.8,
+      "pca_mad_z": 5.0
+    }
+  },
+  "cell_type_coverage_summary": {
+    "n_cell_types": 27,
+    "n_powered_N27_ge20_n10_p5": 16
+  },
+  "ram_budget": {
+    "limit_gb": 10.0,
+    "peak_rss_gb": 1.7586,
+    "within_budget": true
+  },
+  "handoff_items": {
+    "blind_spots": [
+      "No raw FASTQ/BAM genotypes are available to independently SNP-fingerprint same-sex biopsy pairs beyond transcriptomic correlation.",
+      "Upstream ambient RNA removal (SoupX/CellBender) and doublet removal (Scrublet) cannot be fully audited from pre-filtered CELLxGENE counts alone.",
+      "Clinical severity covariates (probing depth, bleeding on probing, smoking status, systemic comorbidities) are not recorded in the CELLxGENE metadata.",
+      "Tooth region / site metadata has substantial missingness ('N/A') in Caetano periodontitis and several Williams samples."
+    ],
+    "counterfactual_qc_questions": [
+      "Does donor-level PyDESeq2 periodontitis vs normal replicate between the primary N=27 cohort (~ Study + assay + disease) and the shared-study N=22 / Williams-only N=18 sensitivity cohorts?",
+      "How much does naive cell-level pseudoreplication (and naive donor_id n=30 without collapsing PD161/PD164) inflate false discoveries compared to true-patient PyDESeq2 + donor permutation null?",
+      "Does scVI (on RTX 5060 using raw.X integer counts) outperform Harmony on scIB batch correction vs bio-conservation when correcting Study + assay jointly?",
+      "Are apparent plasma-cell / immunoglobulin shifts driven by true biological infiltration in periodontitis or also confounded by assay (v2 vs v3) / Study capture efficiency?"
+    ],
+    "recommended_stage02_cohorts": {
+      "primary_de": "PerioVsNormal_N26_clean (19 normal, 7 periodontitis true patients; excludes Huang gingivitis + Pagella_5 mixed-sex pool; formula ~ Study + assay + disease)",
+      "sensitivity_de_shared": "SharedStudies_N22 (Williams + Caetano: 15 normal, 7 periodontitis)",
+      "sensitivity_de_williams": "WilliamsOnly_N18 (13 normal, 5 periodontitis; 100% sex-concordant)",
+      "integration_benchmark": "All 34 libraries / 31 patients (or clean 29 libraries / 26 patients) comparing Harmony vs scVI across Study+assay batch key using scIB metrics",
+      "excluded_from_de": "Huang gingivitis (4 patients; 100% confounded with Study) and Pagella_5 (348 cells; mixed-sex pooled library)"
+    }
+  }
+}

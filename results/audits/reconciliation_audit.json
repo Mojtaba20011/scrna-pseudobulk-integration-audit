@@ -1,0 +1,399 @@
+{
+  "schema_version": "3.0",
+  "stage": "03_reviewer2_critic",
+  "project_dir": "C:\\Users\\xerkx\\OneDrive\\Desktop\\bioinformatic\\github_portfolio\\scrna-pseudobulk-integration-audit",
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 0,
+    "MINOR": 0
+  },
+  "blockers": [],
+  "handoff_items": {
+    "tracked_file_sha256": {
+      ".github/workflows/ci.yml": "3586f8a42333b411c2cea0a77ec4d8f07c125e42707472b67c05778a5a9a1d91",
+      ".github/workflows/pages.yml": "68884e39c5ddee70f7398966d5e6fcaa176d7a33f55bd58105d997cfbea672c9",
+      "docs/DATA_PROVENANCE_AND_LICENSE.md": "994c82a1d515f9e1e496249b63bffee5494abd84932a60d36121ac302ac11b1c",
+      "README.md": "3a3ac18edc4ef2e051fd0b4aeadf6fdbf3efdaf2cb48352a619de165a9cedd45",
+      "requirements.txt": "180108713cec83bb563893c536fd1fcfe8fe91e0c93f6507b4efdec66d05ba90",
+      "results/figures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/figures/fig00_stage01_metadata_forensics.png": "14356f33c78b6a06e751499b23bc403d347dc159ff8bff0d5d4ac293132c9f02",
+      "results/figures/fig00_stage01_metadata_forensics.svg": "0afd2be7bc255f2694a3cc733a0eda47feb65b8b539030bb475aa439f4048f96",
+      "results/figures/fig01_harmony_vs_scvi_benchmark.png": "c619426eea9907246b4e606f3a52d2ff79c9219c3d665ef9777bda4f41ba84bc",
+      "results/figures/fig01_harmony_vs_scvi_benchmark.svg": "c761f493cdb375a5cb6f191332f52d8d4083a4347f09e8f5fedb5bba7ca83eb5",
+      "results/figures/fig02_pseudoreplication_vs_pseudobulk.png": "da3b4d20c6835b928321ace25fd72c82f8097e7035233c6e427b102aed1632ea",
+      "results/figures/fig02_pseudoreplication_vs_pseudobulk.svg": "0ea2fc3ea8c374f2058e98ca96dd57bf54b5783ff490bc006dd9833b31e1b3ed",
+      "results/figures/fig03_compositional_and_ccc.png": "d00bd7a1a37eb61051461ba7b815e32943e3b80caf72672904facf4ebf049b49",
+      "results/figures/fig03_compositional_and_ccc.svg": "e1cd43c598f76f473611866a5f69e30ac00daa02f48bfd7b69e7841f308dbb69",
+      "results/figures/fig04_hypothesis_audit_summary.png": "af1607b89610ab18af633f5ece29211adeb7c576b88d8fc345c52c07f1376afe",
+      "results/figures/fig04_hypothesis_audit_summary.svg": "ad531c564b37a69b35ccba91df91f2106a0a644ea587730d3a93c6073c20f69c",
+      "results/report.html": "de17a094eb069df4aebe4f11e1ad8c17453cdcf60fe2f4cc46c110e0d4faa756",
+      "results/tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/tables/key_metrics.json": "49da3884fdd496084865b11ef71e16fb9c93df7c7c9e2ab60d150d2f94246631",
+      "results/tables/metadata_forensics_ledger.csv": "20b8055c2568e1d8594d63b532f1b6ec997a524006f7618d9a894a1bbec6784e",
+      "results/tables/stage01_celltype_donor_coverage.csv": "99a7ff5c25b30fe3e852d5eae5ae91ee049f3bbfbcb0d88ae92c44997857b4b2",
+      "results/tables/stage01_confounding_tests.csv": "e7b94f74bac19e453689a5f748c3be20d1ff408b28e7e8bef136646e4dc54c5e",
+      "results/tables/stage01_design_rank_vif.csv": "301754cf18f04e63cf257ed3661ee059a024a62d0feba5a6802dab2f24603eac",
+      "results/tables/stage02_ccc_donor_replicated.csv": "32f65d158bb51629444c22d0a738d59a6ead8cbbc455525812456ddaeac89d99",
+      "results/tables/stage02_compositional_shift.csv": "caac8af0b55ddab362cf6783fceb63dfd12d18dc4edd213899f9f0a56347f1ea",
+      "results/tables/stage02_de_perturbation_matrix.csv": "fd75af653e05f50806ee2c59964effec848c0c4a2ee47cde50de6355342cff77",
+      "results/tables/stage02_entity_verdicts.csv": "222cc9efa1cdab1f9a63d1d7f3fbe7459613fb89b6d433d4ead78ececb8e03e8",
+      "results/tables/stage02_liana_normal.csv": "263e415a622403f5593442b348832ed07e48a780b7265b2e5d86724a16dbb92e",
+      "results/tables/stage02_liana_periodontitis.csv": "91e51a11bc855fcc70285e6e28f7d29809dedf4d485f10caf500629fef6ff459",
+      "results/tables/stage02_permutation_null.csv": "622245704e4d07e235372f463d9b16934da7276dfbbb8485896add867c2aa556",
+      "results/tables/stage02_pseudobulk_de_primary.csv": "3a638ed2e427da7f73f79ddfafff8324e9b435b224e57c9b4e3f62869bd44239",
+      "results/tables/stage02_pseudoreplication_summary.csv": "2fd38ca9e0dfc8fd87d4b206b28a88e2ae89938a55c9c6116e666dbf927c01d6",
+      "results/tables/stage02_scib_benchmark.csv": "8f932c57428379f8cfd45b8c07572a66c0d234d9f12b9dd9590e2dc3cf1b8dec",
+      "results/tables/stage0_5_donor_crosstab.csv": "c1f65a27b438949f5eab24577c492ab2a66885cdf7e61a41090244d2b870008c",
+      "src/00_fetch_data.py": "02ca142b33275628b8bae349412e12ed34cab2ad7a7f7906ebf2fbf0f22aaa7f",
+      "src/00b_stage0_5_env_and_inspect.py": "96de2f5987946d8daf8857832cdf74a88b4a07967b30c5175bc4726ecb0ffc27",
+      "src/01_metadata_forensics.py": "9110c08fb439a998be4679e9c7671bec88437802cb6b2141ee2d5b8cd4f79ed8",
+      "src/02_integration_benchmark.py": "1d71d92f4c961951317c3e603d5e566abcffde8dfe521055569685a56497cdd8",
+      "src/03_pseudobulk_vs_pseudoreplication.py": "1db3a40d11a76c8dff27740ba48255b38e1f5bf267303176078c00693bb35a37",
+      "src/04_compositional_and_ccc_audit.py": "5a230942c20469a697c093522f4eac9f5963f39a0325890f3578c453bc971dc7",
+      "src/05_hypothesis_audit.py": "a4b5cc1446fdedbc52943e0a26896bbf9e6882ebb8f7a757b921705587985336",
+      "src/06_build_report.py": "83ed5ebb628e307dbe04e9d7e7d6154bac85cf812d301e3cfc09aab3d12048cf",
+      "src/stats_utils.py": "cf11561c4b46b590ba8e53cbc93ceafff1b45ba15c8eb0560dc29b0033f3bf4c",
+      "tests/test_smoke.py": "225b71494979666a4ac0c881f2e17ac2a02818e10ccfe82ab32799119f0f04be"
+    },
+    "unresolved_blockers": 0
+  },
+  "discovered_audit_ledgers": {
+    "stage1_forensics": [
+      "results/audits/metadata_forensics_report.json"
+    ],
+    "stage2_hypothesis": [
+      "results/audits/hypothesis_audit_report.json"
+    ],
+    "critic_reports": [
+      "results/audits/reviewer2_critic_report.md"
+    ]
+  },
+  "issues": [],
+  "figure_format_audit": {
+    "fig00_stage01_metadata_forensics": {
+      "png_kb": 632.0,
+      "has_svg": true,
+      "has_pdf": false
+    },
+    "fig01_harmony_vs_scvi_benchmark": {
+      "png_kb": 5014.4,
+      "has_svg": true,
+      "has_pdf": false
+    },
+    "fig02_pseudoreplication_vs_pseudobulk": {
+      "png_kb": 801.2,
+      "has_svg": true,
+      "has_pdf": false
+    },
+    "fig03_compositional_and_ccc": {
+      "png_kb": 664.3,
+      "has_svg": true,
+      "has_pdf": false
+    },
+    "fig04_hypothesis_audit_summary": {
+      "png_kb": 245.5,
+      "has_svg": true,
+      "has_pdf": false
+    }
+  },
+  "table_sha256_prefix16": {
+    "key_metrics.json": "49da3884fdd49608",
+    "metadata_forensics_ledger.csv": "20b8055c2568e1d8",
+    "stage01_celltype_donor_coverage.csv": "99a7ff5c25b30fe3",
+    "stage01_confounding_tests.csv": "e7b94f74bac19e45",
+    "stage01_design_rank_vif.csv": "301754cf18f04e63",
+    "stage02_ccc_donor_replicated.csv": "32f65d158bb51629",
+    "stage02_compositional_shift.csv": "caac8af0b55ddab3",
+    "stage02_de_perturbation_matrix.csv": "fd75af653e05f508",
+    "stage02_entity_verdicts.csv": "222cc9efa1cdab1f",
+    "stage02_liana_normal.csv": "263e415a622403f5",
+    "stage02_liana_periodontitis.csv": "91e51a11bc855fcc",
+    "stage02_permutation_null.csv": "622245704e4d07e2",
+    "stage02_pseudobulk_de_primary.csv": "3a638ed2e427da7f",
+    "stage02_pseudoreplication_summary.csv": "2fd38ca9e0dfc8fd",
+    "stage02_scib_benchmark.csv": "8f932c57428379f8",
+    "stage0_5_donor_crosstab.csv": "c1f65a27b438949f"
+  },
+  "tracked_file_sha256": {
+    ".github/workflows/ci.yml": "3586f8a42333b411c2cea0a77ec4d8f07c125e42707472b67c05778a5a9a1d91",
+    ".github/workflows/pages.yml": "68884e39c5ddee70f7398966d5e6fcaa176d7a33f55bd58105d997cfbea672c9",
+    "docs/DATA_PROVENANCE_AND_LICENSE.md": "994c82a1d515f9e1e496249b63bffee5494abd84932a60d36121ac302ac11b1c",
+    "README.md": "3a3ac18edc4ef2e051fd0b4aeadf6fdbf3efdaf2cb48352a619de165a9cedd45",
+    "requirements.txt": "180108713cec83bb563893c536fd1fcfe8fe91e0c93f6507b4efdec66d05ba90",
+    "results/figures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/figures/fig00_stage01_metadata_forensics.png": "14356f33c78b6a06e751499b23bc403d347dc159ff8bff0d5d4ac293132c9f02",
+    "results/figures/fig00_stage01_metadata_forensics.svg": "0afd2be7bc255f2694a3cc733a0eda47feb65b8b539030bb475aa439f4048f96",
+    "results/figures/fig01_harmony_vs_scvi_benchmark.png": "c619426eea9907246b4e606f3a52d2ff79c9219c3d665ef9777bda4f41ba84bc",
+    "results/figures/fig01_harmony_vs_scvi_benchmark.svg": "c761f493cdb375a5cb6f191332f52d8d4083a4347f09e8f5fedb5bba7ca83eb5",
+    "results/figures/fig02_pseudoreplication_vs_pseudobulk.png": "da3b4d20c6835b928321ace25fd72c82f8097e7035233c6e427b102aed1632ea",
+    "results/figures/fig02_pseudoreplication_vs_pseudobulk.svg": "0ea2fc3ea8c374f2058e98ca96dd57bf54b5783ff490bc006dd9833b31e1b3ed",
+    "results/figures/fig03_compositional_and_ccc.png": "d00bd7a1a37eb61051461ba7b815e32943e3b80caf72672904facf4ebf049b49",
+    "results/figures/fig03_compositional_and_ccc.svg": "e1cd43c598f76f473611866a5f69e30ac00daa02f48bfd7b69e7841f308dbb69",
+    "results/figures/fig04_hypothesis_audit_summary.png": "af1607b89610ab18af633f5ece29211adeb7c576b88d8fc345c52c07f1376afe",
+    "results/figures/fig04_hypothesis_audit_summary.svg": "ad531c564b37a69b35ccba91df91f2106a0a644ea587730d3a93c6073c20f69c",
+    "results/report.html": "de17a094eb069df4aebe4f11e1ad8c17453cdcf60fe2f4cc46c110e0d4faa756",
+    "results/tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tables/key_metrics.json": "49da3884fdd496084865b11ef71e16fb9c93df7c7c9e2ab60d150d2f94246631",
+    "results/tables/metadata_forensics_ledger.csv": "20b8055c2568e1d8594d63b532f1b6ec997a524006f7618d9a894a1bbec6784e",
+    "results/tables/stage01_celltype_donor_coverage.csv": "99a7ff5c25b30fe3e852d5eae5ae91ee049f3bbfbcb0d88ae92c44997857b4b2",
+    "results/tables/stage01_confounding_tests.csv": "e7b94f74bac19e453689a5f748c3be20d1ff408b28e7e8bef136646e4dc54c5e",
+    "results/tables/stage01_design_rank_vif.csv": "301754cf18f04e63cf257ed3661ee059a024a62d0feba5a6802dab2f24603eac",
+    "results/tables/stage02_ccc_donor_replicated.csv": "32f65d158bb51629444c22d0a738d59a6ead8cbbc455525812456ddaeac89d99",
+    "results/tables/stage02_compositional_shift.csv": "caac8af0b55ddab362cf6783fceb63dfd12d18dc4edd213899f9f0a56347f1ea",
+    "results/tables/stage02_de_perturbation_matrix.csv": "fd75af653e05f50806ee2c59964effec848c0c4a2ee47cde50de6355342cff77",
+    "results/tables/stage02_entity_verdicts.csv": "222cc9efa1cdab1f9a63d1d7f3fbe7459613fb89b6d433d4ead78ececb8e03e8",
+    "results/tables/stage02_liana_normal.csv": "263e415a622403f5593442b348832ed07e48a780b7265b2e5d86724a16dbb92e",
+    "results/tables/stage02_liana_periodontitis.csv": "91e51a11bc855fcc70285e6e28f7d29809dedf4d485f10caf500629fef6ff459",
+    "results/tables/stage02_permutation_null.csv": "622245704e4d07e235372f463d9b16934da7276dfbbb8485896add867c2aa556",
+    "results/tables/stage02_pseudobulk_de_primary.csv": "3a638ed2e427da7f73f79ddfafff8324e9b435b224e57c9b4e3f62869bd44239",
+    "results/tables/stage02_pseudoreplication_summary.csv": "2fd38ca9e0dfc8fd87d4b206b28a88e2ae89938a55c9c6116e666dbf927c01d6",
+    "results/tables/stage02_scib_benchmark.csv": "8f932c57428379f8cfd45b8c07572a66c0d234d9f12b9dd9590e2dc3cf1b8dec",
+    "results/tables/stage0_5_donor_crosstab.csv": "c1f65a27b438949f5eab24577c492ab2a66885cdf7e61a41090244d2b870008c",
+    "src/00_fetch_data.py": "02ca142b33275628b8bae349412e12ed34cab2ad7a7f7906ebf2fbf0f22aaa7f",
+    "src/00b_stage0_5_env_and_inspect.py": "96de2f5987946d8daf8857832cdf74a88b4a07967b30c5175bc4726ecb0ffc27",
+    "src/01_metadata_forensics.py": "9110c08fb439a998be4679e9c7671bec88437802cb6b2141ee2d5b8cd4f79ed8",
+    "src/02_integration_benchmark.py": "1d71d92f4c961951317c3e603d5e566abcffde8dfe521055569685a56497cdd8",
+    "src/03_pseudobulk_vs_pseudoreplication.py": "1db3a40d11a76c8dff27740ba48255b38e1f5bf267303176078c00693bb35a37",
+    "src/04_compositional_and_ccc_audit.py": "5a230942c20469a697c093522f4eac9f5963f39a0325890f3578c453bc971dc7",
+    "src/05_hypothesis_audit.py": "a4b5cc1446fdedbc52943e0a26896bbf9e6882ebb8f7a757b921705587985336",
+    "src/06_build_report.py": "83ed5ebb628e307dbe04e9d7e7d6154bac85cf812d301e3cfc09aab3d12048cf",
+    "src/stats_utils.py": "cf11561c4b46b590ba8e53cbc93ceafff1b45ba15c8eb0560dc29b0033f3bf4c",
+    "tests/test_smoke.py": "225b71494979666a4ac0c881f2e17ac2a02818e10ccfe82ab32799119f0f04be"
+  },
+  "ground_truth_snapshots": {
+    "key_metrics.json": {
+      "schema_version": "3.0",
+      "generated_at_utc": "2026-12-30T16:41:50.046156+00:00",
+      "dataset": {
+        "name": "Human Periodontitis Integrated Multi-Study scRNA-seq Meta-Atlas",
+        "pmid": "38876998",
+        "pmcid": "PMC11178863",
+        "doi": "10.1038/s41467-024-49037-y",
+        "license": "CC-BY-4.0",
+        "sha256": "74ce0ce4ab2ba1c3a5002a5fcfb5fc6aa9e66a21bd86adee870c89b17c45744b",
+        "bytes": 705007195
+      },
+      "cohort": {
+        "raw_cells": 105918,
+        "raw_genes": 35369,
+        "raw_libraries": 34,
+        "raw_true_patients": 31,
+        "clean_cells": 98983,
+        "clean_libraries": 29,
+        "clean_true_patients": 26,
+        "clean_normal_patients": 19,
+        "clean_perio_patients": 7,
+        "sex_labeled_concordant": "25/29",
+        "sex_swaps_detected": 4,
+        "mixed_sex_pools_detected": 1
+      },
+      "peak_ram_gb": {
+        "stage0_5_preflight": 1.5977,
+        "stage01_forensics": 1.7586,
+        "stage02a_integration": 1.9313,
+        "stage02b_pseudobulk": 2.6029,
+        "stage02c_comp_ccc": 1.7161,
+        "budget_limit_gb": 10.0
+      },
+      "integration_scib": {
+        "X_pca_unintegrated": {
+          "batch_correction": 0.4238,
+          "bio_conservation": 0.6917,
+          "total": 0.5845,
+          "isolated_labels": 0.6243,
+          "pcr_comparison": 0.0
+        },
+        "X_harmony": {
+          "batch_correction": 0.5985,
+          "bio_conservation": 0.7003,
+          "total": 0.6596,
+          "isolated_labels": 0.6335,
+          "pcr_comparison": 0.4021
+        },
+        "X_scvi": {
+          "batch_correction": 0.6147,
+          "bio_conservation": 0.6897,
+          "total": 0.6597,
+          "isolated_labels": 0.7283,
+          "pcr_comparison": 0.5216
+        },
+        "harmony_seconds": 28.69,
+        "scvi_seconds": 957.85,
+        "scvi_val_elbo": 555.31,
+        "harmony_speedup_x": 33.4,
+        "gpu_device": "NVIDIA GeForce RTX 5060",
+        "torch_version": "2.11.0+cu128",
+        "cuda_version": "12.8"
+      },
+      "pseudoreplication_summary": [
+        {
+          "cell_type": "fibroblast",
+          "n_cells": 17446,
+          "n_true_patients": 26,
+          "n_normal_pt": 19,
+          "n_perio_pt": 7,
+          "n_naive_libs": 29,
+          "n_genes_tested": 12930,
+          "m1_formula": "~ Study + assay + disease",
+          "tier1_wilcox_padj05": 11715,
+          "tier1_wilcox_padj05_lfc1": 2237,
+          "tier2_naivelib_padj05": 593,
+          "tier2_naivelib_padj05_lfc1": 249,
+          "tier3_truept_padj05": 493,
+          "tier3_truept_padj05_lfc1": 222,
+          "inflation_wilcox_vs_truept_padj05": 23.76,
+          "inflation_wilcox_vs_truept_lfc1": 10.08
+        },
+        {
+          "cell_type": "endothelial cell of venule",
+          "n_cells": 15431,
+          "n_true_patients": 25,
+          "n_normal_pt": 18,
+          "n_perio_pt": 7,
+          "n_naive_libs": 28,
+          "n_genes_tested": 12002,
+          "m1_formula": "~ Study + assay + disease",
+          "tier1_wilcox_padj05": 10044,
+          "tier1_wilcox_padj05_lfc1": 1993,
+          "tier2_naivelib_padj05": 722,
+          "tier2_naivelib_padj05_lfc1": 203,
+          "tier3_truept_padj05": 691,
+          "tier3_truept_padj05_lfc1": 220,
+          "inflation_wilcox_vs_truept_padj05": 14.54,
+          "inflation_wilcox_vs_truept_lfc1": 9.06
+        },
+        {
+          "cell_type": "plasma cell",
+          "n_cells": 11707,
+          "n_true_patients": 23,
+          "n_normal_pt": 16,
+          "n_perio_pt": 7,
+          "n_naive_libs": 26,
+          "n_genes_tested": 6246,
+          "m1_formula": "~ Study + assay + disease",
+          "tier1_wilcox_padj05": 6085,
+          "tier1_wilcox_padj05_lfc1": 1471,
+          "tier2_naivelib_padj05": 620,
+          "tier2_naivelib_padj05_lfc1": 474,
+          "tier3_truept_padj05": 654,
+          "tier3_truept_padj05_lfc1": 535,
+          "inflation_wilcox_vs_truept_padj05": 9.3,
+          "inflation_wilcox_vs_truept_lfc1": 2.75
+        },
+        {
+          "cell_type": "keratinocyte",
+          "n_cells": 7606,
+          "n_true_patients": 25,
+          "n_normal_pt": 18,
+          "n_perio_pt": 7,
+          "n_naive_libs": 28,
+          "n_genes_tested": 11209,
+          "m1_formula": "~ Study + assay + disease",
+          "tier1_wilcox_padj05": 5285,
+          "tier1_wilcox_padj05_lfc1": 1139,
+          "tier2_naivelib_padj05": 861,
+          "tier2_naivelib_padj05_lfc1": 433,
+          "tier3_truept_padj05": 879,
+          "tier3_truept_padj05_lfc1": 438,
+          "inflation_wilcox_vs_truept_padj05": 6.01,
+          "inflation_wilcox_vs_truept_lfc1": 2.6
+        },
+        {
+          "cell_type": "helper T cell",
+          "n_cells": 7240,
+          "n_true_patients": 22,
+          "n_normal_pt": 15,
+          "n_perio_pt": 7,
+          "n_naive_libs": 25,
+          "n_genes_tested": 6592,
+          "m1_formula": "~ Study + assay + disease",
+          "tier1_wilcox_padj05": 2762,
+          "tier1_wilcox_padj05_lfc1": 271,
+          "tier2_naivelib_padj05": 75,
+          "tier2_naivelib_padj05_lfc1": 29,
+          "tier3_truept_padj05": 86,
+          "tier3_truept_padj05_lfc1": 33,
+          "inflation_wilcox_vs_truept_padj05": 32.12,
+          "inflation_wilcox_vs_truept_lfc1": 8.21
+        },
+        {
+          "cell_type": "macrophage",
+          "n_cells": 1992,
+          "n_true_patients": 21,
+          "n_normal_pt": 14,
+          "n_perio_pt": 7,
+          "n_naive_libs": 23,
+          "n_genes_tested": 5585,
+          "m1_formula": "~ Study + assay + disease",
+          "tier1_wilcox_padj05": 4449,
+          "tier1_wilcox_padj05_lfc1": 937,
+          "tier2_naivelib_padj05": 20,
+          "tier2_naivelib_padj05_lfc1": 11,
+          "tier3_truept_padj05": 17,
+          "tier3_truept_padj05_lfc1": 9,
+          "inflation_wilcox_vs_truept_padj05": 261.71,
+          "inflation_wilcox_vs_truept_lfc1": 104.11
+        }
+      ],
+      "null_calibration": {
+        "fibroblast": {
+          "Cell_Wilcoxon": {
+            "n_perms": 50,
+            "median_fp_padj05": 9387.5,
+            "mean_fp_padj05": 8660.4,
+            "max_fp_padj05": 12316,
+            "median_fp_padj05_lfc1": 325.5,
+            "median_frac_p05": 0.7444
+          },
+          "TruePt_PyDESeq2": {
+            "n_perms": 25,
+            "median_fp_padj05": 0.0,
+            "mean_fp_padj05": 2.8,
+            "max_fp_padj05": 65,
+            "median_fp_padj05_lfc1": 0.0,
+            "median_frac_p05": 0.0359
+          }
+        },
+        "keratinocyte": {
+          "Cell_Wilcoxon": {
+            "n_perms": 50,
+            "median_fp_padj05": 8810.0,
+            "mean_fp_padj05": 7711.5,
+            "max_fp_padj05": 10544,
+            "median_fp_padj05_lfc1": 927.5,
+            "median_frac_p05": 0.7978
+          },
+          "TruePt_PyDESeq2": {
+            "n_perms": 25,
+            "median_fp_padj05": 0.0,
+            "mean_fp_padj05": 8.0,
+            "max_fp_padj05": 63,
+            "median_fp_padj05_lfc1": 0.0,
+            "median_frac_p05": 0.0555
+          }
+        }
+      },
+      "compositional_highlights": {
+        "lymphatic_ec_c1_fdr": 0.0048,
+        "lymphatic_ec_lo38_fdr": 0.0086,
+        "neutrophil_c1_fdr": 0.0053,
+        "neutrophil_lo38_fdr": 0.0179,
+        "plasma_cell_c1_beta": 1.616,
+        "plasma_cell_c1_fdr": 0.0313,
+        "plasma_cell_lo38_fdr": 0.0662,
+        "keratinocyte_c1_fdr": 0.0716
+      },
+      "ccc_summary": {
+        "n_cell_types": 17,
+        "n_union_lr_audited": 228,
+        "n_donor_sig_fdr05": 33
+      },
+      "verdict_counts": {
+        "ROBUST": 30,
+        "ARTIFACT_OR_CONFOUNDED": 15,
+        "CONTEXT_OR_PROXY_DEPENDENT": 8,
+        "FRAGILE": 1
+      }
+    }
+  }
+}

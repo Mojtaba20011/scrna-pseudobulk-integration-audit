@@ -1,0 +1,105 @@
+{
+  "schema_version": "3.0",
+  "stage": "02c_compositional_and_ccc_audit",
+  "generated_at_utc": "2026-12-30T15:46:41.221959+00:00",
+  "cohort": "PerioVsNormal_N26_clean",
+  "n_compositional_parts": 24,
+  "n_clr_sig_C1_fdr05": 9,
+  "n_clr_sig_C2_leaveout38_fdr05": 2,
+  "n_naive_cell_sig_fdr05": 24,
+  "n_ccc_cell_types": 17,
+  "ccc_cell_types": [
+    "B cell",
+    "T cell",
+    "capillary endothelial cell",
+    "conventional dendritic cell",
+    "endothelial cell of artery",
+    "endothelial cell of lymphatic vessel",
+    "endothelial cell of venule",
+    "fibroblast",
+    "helper T cell",
+    "keratinocyte",
+    "macrophage",
+    "mast cell",
+    "mucosal-associated invariant T cell",
+    "neutrophil",
+    "pericyte",
+    "plasma cell",
+    "vascular associated smooth muscle cell"
+  ],
+  "symbol_dedup_decisions": [
+    {
+      "symbol": "ELFN2",
+      "kept_ensembl": "ENSG00000166897",
+      "dropped_ensembl": [
+        "ENSG00000243902"
+      ]
+    },
+    {
+      "symbol": "GOLGA8M",
+      "kept_ensembl": "ENSG00000188626",
+      "dropped_ensembl": [
+        "ENSG00000261480"
+      ]
+    },
+    {
+      "symbol": "LINC01115",
+      "kept_ensembl": "ENSG00000237667",
+      "dropped_ensembl": [
+        "ENSG00000272342"
+      ]
+    },
+    {
+      "symbol": "LINC03021",
+      "kept_ensembl": "ENSG00000254319",
+      "dropped_ensembl": [
+        "ENSG00000277526"
+      ]
+    },
+    {
+      "symbol": "LINC03023",
+      "kept_ensembl": "ENSG00000253147",
+      "dropped_ensembl": [
+        "ENSG00000254026"
+      ]
+    },
+    {
+      "symbol": "LINC03025",
+      "kept_ensembl": "ENSG00000276462",
+      "dropped_ensembl": [
+        "ENSG00000234394"
+      ]
+    },
+    {
+      "symbol": "MATR3",
+      "kept_ensembl": "ENSG00000015479",
+      "dropped_ensembl": [
+        "ENSG00000280987"
+      ]
+    },
+    {
+      "symbol": "RAET1E-AS1",
+      "kept_ensembl": "ENSG00000268592",
+      "dropped_ensembl": [
+        "ENSG00000223701"
+      ]
+    },
+    {
+      "symbol": "SPATA13",
+      "kept_ensembl": "ENSG00000182957",
+      "dropped_ensembl": [
+        "ENSG00000228741"
+      ]
+    }
+  ],
+  "n_liana_normal_pairs": 30614,
+  "n_liana_perio_pairs": 49790,
+  "n_union_lr_audited": 228,
+  "n_ccc_donor_sig_fdr05": 33,
+  "elapsed_seconds": 226.2,
+  "ram_budget": {
+    "limit_gb": 10.0,
+    "peak_rss_gb": 1.7161,
+    "within_budget": true
+  }
+}

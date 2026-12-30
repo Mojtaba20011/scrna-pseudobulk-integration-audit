@@ -1,0 +1,268 @@
+{
+  "schema_version": "3.0",
+  "stage": "02_hypothesis_auditor",
+  "generated_at_utc": "2026-12-30T16:41:00.063646+00:00",
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 0,
+    "MINOR": 1
+  },
+  "blockers": [],
+  "phase0_hypothesis_card": {
+    "claim_baseline_falsification": {
+      "claim": "True-patient donor-level modeling (PyDESeq2, CLR OLS, donor-replicated L-R) eliminates pseudoreplication inflation while Harmony and scVI improve multi-batch integration over unintegrated PCA.",
+      "baseline": "Naive cell-level Wilcoxon / chi-square, uncollapsed library-level donor_id (n<=29), and unintegrated 30-PC PCA.",
+      "falsification": "Downgrade/block if true-patient PyDESeq2 fails donor permutation null calibration, if Harmony/scVI fail to improve scIB Total by >0.05, or if headline CLR/CCC shifts collapse across sensitivity cohorts."
+    },
+    "causal_dag": {
+      "exposure": "disease (periodontitis vs normal)",
+      "target": "within-type gene expression, donor CLR cell-type abundance, donor L-R signaling",
+      "confounders": [
+        "Study (Williams/Caetano/Pagella)",
+        "assay (10x 3' v2 vs v3)",
+        "sex_molecular"
+      ],
+      "unit_of_independence": "true_patient_id (N=26 clean single-donor patients; collapsed PD161/PD164; excluded Huang & Pagella_5)",
+      "forbidden_adjustments": [
+        "cell_type composition inside same-type DE (already stratified)",
+        "reported sex (corrupted by 4 reciprocal swaps)"
+      ]
+    },
+    "load_bearing_assumptions": [
+      "Excluding Huang gingivitis and Pagella_5 mixed-sex pool removes rank-deficiency and donor-pooling violations.",
+      "Using raw.X integer counts (not log-normalized X) satisfies NB likelihoods of scVI and PyDESeq2.",
+      "Collapsing PD161/PD161b and PD164/PD164b/PD164c into true_patient_id removes cryptic multi-biopsy pseudoreplication.",
+      "Dynamic covariate dropping preserves full-rank designs when rare lineages lose Pagella representation.",
+      "Leaving out Caetano 38 (72.2% plasma cells) tests single-donor leverage on compositional shifts.",
+      "Testing LIANA L-R pairs at donor level prevents cell-count-driven CCC false positives."
+    ]
+  },
+  "dag_audit": {
+    "status": "PASS_NO_COLLIDER_OR_CIRCULARITY",
+    "blockers": []
+  },
+  "perturbation_runs": {
+    "de_models": [
+      "M1_Primary_N26",
+      "M2_Primary_N26_SexMol",
+      "M3_SharedStudies_N22",
+      "M4_WilliamsOnly_N18",
+      "M5_Unadjusted_N26",
+      "M6_NaiveLibrary_n29"
+    ],
+    "compositional_models": [
+      "C1_Primary_N26",
+      "C2_LeaveOutCaetano38_N25",
+      "C3_SharedStudies_N22",
+      "C4_WilliamsOnly_N18"
+    ],
+    "ccc_models": [
+      "C1_N26",
+      "Shared_N22",
+      "Williams_N18"
+    ]
+  },
+  "null_audit": {
+    "fibroblast": {
+      "Cell_Wilcoxon": {
+        "n_perms": 50,
+        "median_fp_padj05": 9387.5,
+        "mean_fp_padj05": 8660.4,
+        "max_fp_padj05": 12316,
+        "median_fp_padj05_lfc1": 325.5,
+        "median_frac_p05": 0.7444
+      },
+      "TruePt_PyDESeq2": {
+        "n_perms": 25,
+        "median_fp_padj05": 0.0,
+        "mean_fp_padj05": 2.8,
+        "max_fp_padj05": 65,
+        "median_fp_padj05_lfc1": 0.0,
+        "median_frac_p05": 0.0359
+      }
+    },
+    "keratinocyte": {
+      "Cell_Wilcoxon": {
+        "n_perms": 50,
+        "median_fp_padj05": 8810.0,
+        "mean_fp_padj05": 7711.5,
+        "max_fp_padj05": 10544,
+        "median_fp_padj05_lfc1": 927.5,
+        "median_frac_p05": 0.7978
+      },
+      "TruePt_PyDESeq2": {
+        "n_perms": 25,
+        "median_fp_padj05": 0.0,
+        "mean_fp_padj05": 8.0,
+        "max_fp_padj05": 63,
+        "median_fp_padj05_lfc1": 0.0,
+        "median_frac_p05": 0.0555
+      }
+    }
+  },
+  "handoff_items": {
+    "verdict_counts": {
+      "ROBUST": 30,
+      "ARTIFACT_OR_CONFOUNDED": 15,
+      "CONTEXT_OR_PROXY_DEPENDENT": 8,
+      "FRAGILE": 1
+    },
+    "non_robust_entities": [
+      {
+        "entity_id": "CLAIM_03_PLASMA_SINGLE_DONOR_LEVERAGE",
+        "label": "Plasma-cell enrichment is sensitive to single donor Caetano 38 (72.2% plasma)",
+        "domain": "Headline Claim",
+        "verdict": "CONTEXT_OR_PROXY_DEPENDENT"
+      },
+      {
+        "entity_id": "DE_macrophage",
+        "label": "macrophage (true-pt PyDESeq2)",
+        "domain": "DE Lineage Module",
+        "verdict": "FRAGILE"
+      },
+      {
+        "entity_id": "CLR_macrophage",
+        "label": "macrophage",
+        "domain": "Compositional (CLR)",
+        "verdict": "CONTEXT_OR_PROXY_DEPENDENT"
+      },
+      {
+        "entity_id": "CLR_gamma-delta_T_cell",
+        "label": "gamma-delta T cell",
+        "domain": "Compositional (CLR)",
+        "verdict": "CONTEXT_OR_PROXY_DEPENDENT"
+      },
+      {
+        "entity_id": "CLR_endothelial_cell_of_venule",
+        "label": "endothelial cell of venule",
+        "domain": "Compositional (CLR)",
+        "verdict": "CONTEXT_OR_PROXY_DEPENDENT"
+      },
+      {
+        "entity_id": "CLR_plasma_cell",
+        "label": "plasma cell",
+        "domain": "Compositional (CLR)",
+        "verdict": "CONTEXT_OR_PROXY_DEPENDENT"
+      },
+      {
+        "entity_id": "CLR_endothelial_cell_of_artery",
+        "label": "endothelial cell of artery",
+        "domain": "Compositional (CLR)",
+        "verdict": "CONTEXT_OR_PROXY_DEPENDENT"
+      },
+      {
+        "entity_id": "CLR_pericyte",
+        "label": "pericyte",
+        "domain": "Compositional (CLR)",
+        "verdict": "CONTEXT_OR_PROXY_DEPENDENT"
+      },
+      {
+        "entity_id": "CLR_capillary_endothelial_cell",
+        "label": "capillary endothelial cell",
+        "domain": "Compositional (CLR)",
+        "verdict": "CONTEXT_OR_PROXY_DEPENDENT"
+      },
+      {
+        "entity_id": "CLR_keratinocyte",
+        "label": "keratinocyte",
+        "domain": "Compositional (CLR)",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "entity_id": "CLR_plasmacytoid_dendritic_cell",
+        "label": "plasmacytoid dendritic cell",
+        "domain": "Compositional (CLR)",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "entity_id": "CLR_B_cell",
+        "label": "B cell",
+        "domain": "Compositional (CLR)",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "entity_id": "CLR_conventional_dendritic_cell",
+        "label": "conventional dendritic cell",
+        "domain": "Compositional (CLR)",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "entity_id": "CLR_vascular_associated_smooth_muscle_cell",
+        "label": "vascular associated smooth muscle cell",
+        "domain": "Compositional (CLR)",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "entity_id": "CLR_Other_rare_(<500)",
+        "label": "Other rare (<500)",
+        "domain": "Compositional (CLR)",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "entity_id": "CLR_natural_killer_cell",
+        "label": "natural killer cell",
+        "domain": "Compositional (CLR)",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "entity_id": "CLR_regulatory_T_cell",
+        "label": "regulatory T cell",
+        "domain": "Compositional (CLR)",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "entity_id": "CLR_mature_NK_T_cell",
+        "label": "mature NK T cell",
+        "domain": "Compositional (CLR)",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "entity_id": "CLR_helper_T_cell",
+        "label": "helper T cell",
+        "domain": "Compositional (CLR)",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "entity_id": "CLR_T-helper_17_cell",
+        "label": "T-helper 17 cell",
+        "domain": "Compositional (CLR)",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "entity_id": "CLR_T_cell",
+        "label": "T cell",
+        "domain": "Compositional (CLR)",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "entity_id": "CLR_fibroblast",
+        "label": "fibroblast",
+        "domain": "Compositional (CLR)",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "entity_id": "CLR_mast_cell",
+        "label": "mast cell",
+        "domain": "Compositional (CLR)",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "entity_id": "CLR_mucosal-associated_invariant_T_cell",
+        "label": "mucosal-associated invariant T cell",
+        "domain": "Compositional (CLR)",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      }
+    ],
+    "untested_space": [
+      "Mechanistic causality of COL1A1/CD93, COL1A1/CD44, and SELE/CD44 axes cannot be proved from observational scRNA-seq alone; requires spatial colocalization / perturbation validation.",
+      "Transcriptome-derived L-R scores do not measure secreted protein abundance, receptor glycosylation, or post-translational activation.",
+      "Clinical severity covariates (pocket depth, bleeding on probing, smoking, diabetes, age-matching across Caetano/Pagella) are absent in CELLxGENE metadata.",
+      "Minor cuDNN nondeterminism on Blackwell RTX 5060 may introduce small floating-point shifts across scVI reruns despite explicit seeds."
+    ]
+  },
+  "human_judgment_questions": [
+    "Should plasma-cell enrichment be reported as CONTEXT_OR_PROXY_DEPENDENT (driven partly by Caetano 38 = 72.2% plasma) rather than a universal periodontitis hallmark?",
+    "Given the scIB tie (scVI 0.6597 vs Harmony 0.6596), should the portfolio highlight the Batch-vs-Bio-vs-Speed trade-off rather than crowning a single 'winner'?",
+    "For the final Stage 03 report, should we showcase fibroblast & macrophage as primary pseudoreplication case studies alongside the keratinocyte epithelial focus of the source paper?"
+  ]
+}

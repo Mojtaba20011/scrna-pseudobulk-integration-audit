@@ -1,0 +1,37 @@
+cell_type,model,formula,n_units,n_normal,n_periodontitis,n_genes_tested,deg_padj05,deg_padj05_lfc1,spearman_rho_vs_M1,m1_retained_pct,m1_sign_flips
+fibroblast,M1_Primary_N26,~ Study + assay + disease,26,19,7,12930,493,222,1.0,100.0,0
+fibroblast,M2_Primary_N26_SexMol,~ Study + assay + sex_molecular + disease,26,19,7,12930,368,192,0.9398,74.77,0
+fibroblast,M3_SharedStudies_N22,~ Study + assay + disease,22,15,7,12930,596,245,0.9985,96.4,0
+fibroblast,M4_WilliamsOnly_N18,~ assay + disease,18,13,5,12930,760,347,0.928,83.78,0
+fibroblast,M5_Unadjusted_N26,~ disease,26,19,7,12930,2321,530,0.6833,81.98,0
+fibroblast,M6_NaiveLibrary_n29,~ Study + assay + disease,29,19,10,12930,593,249,0.9841,100.0,0
+endothelial cell of venule,M1_Primary_N26,~ Study + assay + disease,25,18,7,12002,691,220,1.0,100.0,0
+endothelial cell of venule,M2_Primary_N26_SexMol,~ Study + assay + sex_molecular + disease,25,18,7,12002,408,170,0.9381,60.91,0
+endothelial cell of venule,M3_SharedStudies_N22,~ Study + assay + disease,21,14,7,12002,754,235,0.999,95.45,0
+endothelial cell of venule,M4_WilliamsOnly_N18,~ assay + disease,18,13,5,12002,777,268,0.9676,84.09,0
+endothelial cell of venule,M5_Unadjusted_N26,~ disease,25,18,7,12002,2906,456,0.7258,71.82,1
+endothelial cell of venule,M6_NaiveLibrary_n29,~ Study + assay + disease,28,18,10,12002,722,203,0.9808,100.0,0
+plasma cell,M1_Primary_N26,~ Study + assay + disease,23,16,7,6246,654,535,1.0,100.0,0
+plasma cell,M2_Primary_N26_SexMol,~ Study + assay + sex_molecular + disease,23,16,7,6246,657,551,0.9932,93.27,0
+plasma cell,M3_SharedStudies_N22,~ Study + assay + disease,21,14,7,6246,720,584,0.9987,97.76,0
+plasma cell,M4_WilliamsOnly_N18,~ assay + disease,18,13,5,6246,632,516,0.9581,78.88,0
+plasma cell,M5_Unadjusted_N26,~ disease,23,16,7,6246,1490,1027,0.8886,91.59,0
+plasma cell,M6_NaiveLibrary_n29,~ Study + assay + disease,26,16,10,6246,620,474,0.9909,100.0,0
+keratinocyte,M1_Primary_N26,~ Study + assay + disease,25,18,7,11209,879,438,1.0,100.0,0
+keratinocyte,M2_Primary_N26_SexMol,~ Study + assay + sex_molecular + disease,25,18,7,11209,847,556,0.8818,74.89,0
+keratinocyte,M3_SharedStudies_N22,~ Study + assay + disease,22,15,7,11209,832,423,0.9995,94.52,0
+keratinocyte,M4_WilliamsOnly_N18,~ assay + disease,18,13,5,11209,574,339,0.9136,54.57,0
+keratinocyte,M5_Unadjusted_N26,~ disease,25,18,7,11209,1460,565,0.7464,65.07,1
+keratinocyte,M6_NaiveLibrary_n29,~ Study + assay + disease,28,18,10,11209,861,433,0.9926,100.0,0
+helper T cell,M1_Primary_N26,~ Study + assay + disease,22,15,7,6592,86,33,1.0,100.0,0
+helper T cell,M2_Primary_N26_SexMol,~ Study + assay + sex_molecular + disease,22,15,7,6592,86,37,0.9679,84.85,0
+helper T cell,M3_SharedStudies_N22,~ Study + assay + disease,21,14,7,6592,82,33,0.9997,90.91,0
+helper T cell,M4_WilliamsOnly_N18,~ assay + disease,18,13,5,6592,50,30,0.9044,60.61,0
+helper T cell,M5_Unadjusted_N26,~ disease,22,15,7,6592,256,74,0.6021,63.64,0
+helper T cell,M6_NaiveLibrary_n29,~ Study + assay + disease,25,15,10,6592,75,29,0.9778,100.0,0
+macrophage,M1_Primary_N26,~ Study + assay + disease,21,14,7,5585,17,9,1.0,100.0,0
+macrophage,M2_Primary_N26_SexMol,~ Study + assay + sex_molecular + disease,21,14,7,5585,12,3,0.9413,33.33,0
+macrophage,M3_SharedStudies_N22,~ Study + assay + disease,20,13,7,5585,20,11,0.9999,100.0,0
+macrophage,M4_WilliamsOnly_N18,~ assay + disease,16,11,5,5585,45,34,0.8671,66.67,0
+macrophage,M5_Unadjusted_N26,~ disease,21,14,7,5585,193,56,0.7597,77.78,0
+macrophage,M6_NaiveLibrary_n29,~ Study + assay + disease,23,14,9,5585,20,11,0.9927,100.0,0

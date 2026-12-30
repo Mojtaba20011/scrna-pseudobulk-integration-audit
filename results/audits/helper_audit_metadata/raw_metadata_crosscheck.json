@@ -1,0 +1,586 @@
+{
+  "schema_version": "3.0",
+  "stage": "01_metadata_forensics",
+  "metadata_file": "data\\processed\\stage01_helper_metadata.csv",
+  "raw_rows": 34,
+  "raw_columns": [
+    "donor_id",
+    "true_patient_id",
+    "disease",
+    "Study",
+    "assay",
+    "sex",
+    "sex_inferred",
+    "development_stage"
+  ],
+  "file_sha256": {
+    "metadata": {
+      "path": "data\\processed\\stage01_helper_metadata.csv",
+      "bytes": 3851,
+      "sha256": "6ad49d9cc713df5db1de6b3bf4555673b66e7848f110e05aef79f43852f3723b"
+    },
+    "matrix": {
+      "path": "data\\processed\\stage01_helper_counts.csv.gz",
+      "bytes": 330694,
+      "sha256": "58df339cfa2a594e755762eafdf32e1d4630d6d96ad0a6a77b5790e301935e20"
+    }
+  },
+  "string_hygiene_issues": {
+    "sex": {
+      "implicit_missing_tokens": {
+        "unknown": 5
+      }
+    }
+  },
+  "filtered_conditions": [
+    "normal",
+    "periodontitis"
+  ],
+  "rows_in_target_conditions": 30,
+  "matrix_sanity": {
+    "n_features": 5000,
+    "n_samples": 34,
+    "duplicate_feature_ids": 0,
+    "duplicate_sample_columns": 0,
+    "nan_fraction": 0.0,
+    "negative_value_count": 0,
+    "fraction_near_integer": 1.0,
+    "inferred_feature_type": "counts",
+    "zero_sum_samples": [],
+    "all_zero_features": 0,
+    "warnings": [],
+    "compositional_hijackers": {
+      "status": "PASS_CLEAN_COMPOSITION",
+      "markers_found": {
+        "mt": 13,
+        "globin": 3,
+        "rrna": 0
+      },
+      "medians": {
+        "median_pct_mt": 5.22,
+        "median_pct_globin": 0.03
+      },
+      "flagged_samples": {}
+    }
+  },
+  "id_alignment": {
+    "matrix_columns": 34,
+    "raw_metadata_unique_samples": 34,
+    "matched_raw_samples": 34,
+    "orphan_matrix_columns_not_in_raw_meta": [],
+    "orphan_raw_meta_not_in_matrix": [],
+    "matched_target_condition_samples": 30
+  },
+  "within_subject_consistency": {
+    "checked_invariant_cols": [
+      "sex"
+    ],
+    "n_duplicate_subjects": 2,
+    "inconsistencies": [],
+    "cross_condition_subjects": [],
+    "status": "PASS_CONSISTENT"
+  },
+  "pseudoreplication": {
+    "subject_col": "true_patient_id",
+    "total_rows": 30,
+    "unique_subjects": 27,
+    "subjects_with_multiple_samples": 2,
+    "excess_replicate_rows": 3,
+    "max_samples_per_subject": 3,
+    "dedup_rule": "file_order_WARNING_no_timepoint_col",
+    "status": "WARNING_PSEUDOREPLICATION_DETECTED"
+  },
+  "evaluated_unique_samples": 27,
+  "categorical_confounder_tests": [
+    {
+      "column": "Study",
+      "n_evaluated": 27,
+      "contingency_table": {
+        "Caetano": {
+          "normal": 2,
+          "periodontitis": 2
+        },
+        "Pagella": {
+          "normal": 5,
+          "periodontitis": 0
+        },
+        "Williams": {
+          "normal": 13,
+          "periodontitis": 5
+        }
+      },
+      "complete_confounding": false,
+      "partial_separation": true,
+      "chi2": 2.9892857142857143,
+      "dof": 2,
+      "sparse_expected_fraction_lt5": 0.833,
+      "test": "Chi2_MonteCarlo_exact_2000",
+      "p_value": 0.2303848075962019,
+      "asymptotic_p_value": 0.224328707821211,
+      "cramers_v": 0.3327,
+      "status": "WARNING_PARTIAL_SEPARATION"
+    },
+    {
+      "column": "sex",
+      "n_evaluated": 27,
+      "contingency_table": {
+        "female": {
+          "normal": 11,
+          "periodontitis": 3
+        },
+        "male": {
+          "normal": 4,
+          "periodontitis": 4
+        },
+        "unknown": {
+          "normal": 5,
+          "periodontitis": 0
+        }
+      },
+      "complete_confounding": false,
+      "partial_separation": true,
+      "chi2": 4.3117346938775505,
+      "dof": 2,
+      "sparse_expected_fraction_lt5": 0.667,
+      "test": "Chi2_MonteCarlo_exact_2000",
+      "p_value": 0.12643678160919541,
+      "asymptotic_p_value": 0.11580270591915168,
+      "cramers_v": 0.3996,
+      "status": "WARNING_PARTIAL_SEPARATION"
+    },
+    {
+      "column": "assay",
+      "n_evaluated": 27,
+      "contingency_table": {
+        "10x 3' v2": {
+          "normal": 15,
+          "periodontitis": 1
+        },
+        "10x 3' v3": {
+          "normal": 5,
+          "periodontitis": 6
+        }
+      },
+      "complete_confounding": false,
+      "partial_separation": false,
+      "test": "Fisher_exact",
+      "odds_ratio": 18.0,
+      "p_value": 0.008695652173913044,
+      "cramers_v": 0.5415,
+      "status": "WARNING_CONFOUNDED"
+    }
+  ],
+  "numeric_confounder_tests": [
+    {
+      "column": "_auto_total_signal",
+      "n_evaluated": 27,
+      "n_censored_values": 0,
+      "group_stats": {
+        "normal": {
+          "n": 20,
+          "mean": 9609129.15,
+          "median": 8428904.0,
+          "sd": 7831589.732059462,
+          "min": 482491.0,
+          "max": 28476216.0,
+          "q05": 747250.3,
+          "q25": 4465681.25,
+          "q75": 12046738.75,
+          "q95": 22059578.750000004
+        },
+        "periodontitis": {
+          "n": 7,
+          "mean": 19451673.42857143,
+          "median": 26597762.0,
+          "sd": 14271356.214823335,
+          "min": 3079342.0,
+          "max": 39242873.0,
+          "q05": 3160580.2,
+          "q25": 5999929.0,
+          "q75": 27620939.5,
+          "q95": 36041116.99999999
+        }
+      },
+      "test": "MannWhitneyU",
+      "statistic": 44.0,
+      "p_value": 0.161845883585014,
+      "cliffs_delta": -0.3714,
+      "abs_mean_difference": 9842544.278571429,
+      "shared_overlap_window": [
+        3079342.0,
+        28476216.0
+      ],
+      "samples_in_overlap_window": {
+        "normal": {
+          "count": 16,
+          "pct": 80.0
+        },
+        "periodontitis": {
+          "count": 5,
+          "pct": 71.4
+        }
+      },
+      "robust_q05_q95_overlap_window": [
+        3160580.2,
+        22059578.75
+      ],
+      "samples_in_q05_q95_overlap": {
+        "normal": {
+          "count": 15,
+          "pct": 75.0
+        },
+        "periodontitis": {
+          "count": 2,
+          "pct": 28.6
+        }
+      },
+      "status": "PASS_BALANCED"
+    },
+    {
+      "column": "_auto_detected_features",
+      "n_evaluated": 27,
+      "n_censored_values": 0,
+      "group_stats": {
+        "normal": {
+          "n": 20,
+          "mean": 4984.8,
+          "median": 4993.0,
+          "sd": 17.712915299889307,
+          "min": 4942.0,
+          "max": 5000.0,
+          "q05": 4944.85,
+          "q25": 4981.5,
+          "q75": 4996.25,
+          "q95": 4998.1
+        },
+        "periodontitis": {
+          "n": 7,
+          "mean": 4993.428571428572,
+          "median": 4995.0,
+          "sd": 6.754187413675135,
+          "min": 4979.0,
+          "max": 5000.0,
+          "q05": 4983.2,
+          "q25": 4993.5,
+          "q75": 4996.5,
+          "q95": 4999.1
+        }
+      },
+      "test": "MannWhitneyU",
+      "statistic": 48.0,
+      "p_value": 0.2322856812913422,
+      "cliffs_delta": -0.3143,
+      "abs_mean_difference": 8.628571428571377,
+      "shared_overlap_window": [
+        4979.0,
+        5000.0
+      ],
+      "samples_in_overlap_window": {
+        "normal": {
+          "count": 15,
+          "pct": 75.0
+        },
+        "periodontitis": {
+          "count": 7,
+          "pct": 100.0
+        }
+      },
+      "robust_q05_q95_overlap_window": [
+        4983.2,
+        4998.1
+      ],
+      "samples_in_q05_q95_overlap": {
+        "normal": {
+          "count": 14,
+          "pct": 70.0
+        },
+        "periodontitis": {
+          "count": 5,
+          "pct": 71.4
+        }
+      },
+      "status": "PASS_BALANCED"
+    }
+  ],
+  "design_rank_and_vif": {
+    "status": "BLOCKER_RANK_DEFICIENT_DESIGN",
+    "n_complete_rows": 27,
+    "n_parameters_including_intercept": 7,
+    "matrix_rank": 6,
+    "rank_deficient": true,
+    "dropped_constant_columns": [],
+    "high_vif_terms": [
+      {
+        "term": "Study_Pagella",
+        "vif": "INF",
+        "severity": "BLOCKER"
+      },
+      {
+        "term": "sex_unknown",
+        "vif": "INF",
+        "severity": "BLOCKER"
+      }
+    ],
+    "vif": {
+      "disease_periodontitis": 1.43,
+      "Study_Pagella": "INF",
+      "Study_Williams": 2.42,
+      "sex_male": 1.67,
+      "sex_unknown": "INF",
+      "assay_10x 3' v3": 2.36
+    }
+  },
+  "genetic_sex_check": {
+    "status": "COMPLETED",
+    "species": "human",
+    "markers_used": {
+      "X": [
+        "XIST"
+      ],
+      "Y": [
+        "RPS4Y1",
+        "DDX3Y",
+        "EIF1AY"
+      ]
+    },
+    "thresholds_log2cpm": {
+      "xist": 4.5,
+      "y_median": 3.417
+    },
+    "xist_bimodal": true,
+    "y_bimodal": true,
+    "n_samples_audited": 27,
+    "flag_counts": {
+      "CONCORDANT": 20,
+      "IMPUTED_MISSING": 4,
+      "FLAG_SEX_MISMATCH": 2,
+      "FLAG_DUAL_POSITIVE_CONTAMINATION": 1
+    },
+    "flagged_samples": [
+      {
+        "sample_id": "Caetano_GSE152042_GSM4600897",
+        "reported_sex": "Female",
+        "xist_log2cpm": 0.187,
+        "y_median_log2cpm": 5.938,
+        "inferred_sex_status": "Male",
+        "sex_audit_flag": "FLAG_SEX_MISMATCH"
+      },
+      {
+        "sample_id": "Caetano_GSE152042_GSM4600898",
+        "reported_sex": "Male",
+        "xist_log2cpm": 9.144,
+        "y_median_log2cpm": 0.0,
+        "inferred_sex_status": "Female",
+        "sex_audit_flag": "FLAG_SEX_MISMATCH"
+      },
+      {
+        "sample_id": "Pagella_GSE161267_GSM4904138",
+        "reported_sex": "MISSING",
+        "xist_log2cpm": 6.655,
+        "y_median_log2cpm": 5.75,
+        "inferred_sex_status": "Dual_Positive_Suspected_Contamination",
+        "sex_audit_flag": "FLAG_DUAL_POSITIVE_CONTAMINATION"
+      }
+    ]
+  },
+  "library_qc_and_pca_outliers": {
+    "status": "WARNING_QC_OUTLIERS_DETECTED",
+    "pca_z_method": "robust_modified_z_mad",
+    "pc_variance_explained_pct": {
+      "PC1": 40.01,
+      "PC2": 18.77,
+      "PC3": 7.45,
+      "PC4": 5.91,
+      "PC5": 5.57
+    },
+    "pc_covariate_r2": {
+      "disease": {
+        "PC1": 0.172,
+        "PC2": 0.4163,
+        "PC3": 0.0042,
+        "PC4": 0.0007,
+        "PC5": 0.117
+      },
+      "Study": {
+        "PC1": 0.2261,
+        "PC2": 0.3723,
+        "PC3": 0.1532,
+        "PC4": 0.0395,
+        "PC5": 0.5517
+      },
+      "sex": {
+        "PC1": 0.1187,
+        "PC2": 0.5291,
+        "PC3": 0.0518,
+        "PC4": 0.0403,
+        "PC5": 0.2543
+      },
+      "assay": {
+        "PC1": 0.034,
+        "PC2": 0.7433,
+        "PC3": 0.0395,
+        "PC4": 0.1047,
+        "PC5": 0.0362
+      },
+      "_auto_total_signal": {
+        "PC1": 0.2815,
+        "PC2": 0.1897,
+        "PC3": 0.004,
+        "PC4": 0.071,
+        "PC5": 0.0081
+      },
+      "_auto_detected_features": {
+        "PC1": 0.0052,
+        "PC2": 0.1316,
+        "PC3": 0.0775,
+        "PC4": 0.4104,
+        "PC5": 0.2167
+      }
+    },
+    "median_total_reads": 9076390,
+    "median_detected_genes": 4994,
+    "n_flagged_libraries": 4,
+    "flagged_libraries": [
+      {
+        "sample_id": "Caetano_GSE152042_GSM4600899",
+        "total_reads": 39242873,
+        "depth_pct_of_median": 432.4,
+        "detected_genes": 4979,
+        "complexity_pct_of_median": 99.7,
+        "pc1_z": 12.54,
+        "pc2_z": 0.67,
+        "library_qc_flag": "FLAG_EXTREME_PCA_OUTLIER"
+      },
+      {
+        "sample_id": "Pagella_GSE161267_GSM4904134",
+        "total_reads": 482491,
+        "depth_pct_of_median": 5.3,
+        "detected_genes": 4961,
+        "complexity_pct_of_median": 99.3,
+        "pc1_z": 2.02,
+        "pc2_z": -0.62,
+        "library_qc_flag": "FLAG_LOW_LIBRARY_DEPTH"
+      },
+      {
+        "sample_id": "Pagella_GSE161267_GSM4904135",
+        "total_reads": 761185,
+        "depth_pct_of_median": 8.4,
+        "detected_genes": 4971,
+        "complexity_pct_of_median": 99.5,
+        "pc1_z": -0.08,
+        "pc2_z": -0.69,
+        "library_qc_flag": "FLAG_LOW_LIBRARY_DEPTH"
+      },
+      {
+        "sample_id": "Pagella_GSE161267_GSM4904138",
+        "total_reads": 1022476,
+        "depth_pct_of_median": 11.3,
+        "detected_genes": 4942,
+        "complexity_pct_of_median": 99.0,
+        "pc1_z": -0.68,
+        "pc2_z": 0.07,
+        "library_qc_flag": "FLAG_LOW_LIBRARY_DEPTH"
+      }
+    ],
+    "suspected_duplicate_pairs": [],
+    "suspected_longitudinal_swaps": [
+      {
+        "subject_id": "Williams_PD164",
+        "sample_a": "Williams_GSE164241_GSM5177042",
+        "sample_b": "Williams_GSE164241_GSM5177043",
+        "within_subject_r": 0.5763,
+        "cohort_median_r": 0.6163
+      }
+    ]
+  },
+  "untested_blind_spots": [
+    "Duplicate subjects were deduplicated using raw file order because no --timepoint-col was supplied.",
+    "Same-sex sample swaps (Female<->Female or Male<->Male) CANNOT be detected by XIST/Y-chr expression; requires SNP fingerprinting (e.g., Somalier/VerifyBamID) from BAM/FASTQ.",
+    "Unmeasured clinical/experimental confounders (medication, severity, onset time, comorbidities, operator) are NOT audited unless supplied as metadata columns.",
+    "Assay-specific upstream QC (FASTQ adapter/base quality, RNA RIN/DV200, LC-MS retention drift, VCF build/MAPQ=0 mappability) requires external upstream checks."
+  ],
+  "severity_counts": {
+    "BLOCKER": 1,
+    "MAJOR": 4,
+    "MINOR": 2
+  },
+  "blockers": [
+    {
+      "severity": "BLOCKER",
+      "code": "BLOCKER_RANK_DEFICIENT_DESIGN",
+      "message": "Combined design matrix is rank-deficient (rank < parameters).",
+      "context": {
+        "status": "BLOCKER_RANK_DEFICIENT_DESIGN",
+        "n_complete_rows": 27,
+        "n_parameters_including_intercept": 7,
+        "matrix_rank": 6,
+        "rank_deficient": true,
+        "dropped_constant_columns": [],
+        "high_vif_terms": [
+          {
+            "term": "Study_Pagella",
+            "vif": "INF",
+            "severity": "BLOCKER"
+          },
+          {
+            "term": "sex_unknown",
+            "vif": "INF",
+            "severity": "BLOCKER"
+          }
+        ],
+        "vif": {
+          "disease_periodontitis": 1.43,
+          "Study_Pagella": "INF",
+          "Study_Williams": 2.42,
+          "sex_male": 1.67,
+          "sex_unknown": "INF",
+          "assay_10x 3' v3": 2.36
+        }
+      }
+    }
+  ],
+  "warnings": [
+    {
+      "severity": "MINOR",
+      "code": "DEDUP_USED_FILE_ORDER",
+      "message": "Duplicate subjects deduplicated using raw file order because --timepoint-col was not supplied."
+    },
+    {
+      "severity": "MAJOR",
+      "code": "WARNING_PARTIAL_SEPARATION",
+      "message": "Categorical covariate `Study` vs `disease`: WARNING_PARTIAL_SEPARATION (p=0.2304, V=0.3327)."
+    },
+    {
+      "severity": "MAJOR",
+      "code": "WARNING_PARTIAL_SEPARATION",
+      "message": "Categorical covariate `sex` vs `disease`: WARNING_PARTIAL_SEPARATION (p=0.1264, V=0.3996)."
+    },
+    {
+      "severity": "MINOR",
+      "code": "WARNING_CONFOUNDED",
+      "message": "Categorical covariate `assay` vs `disease`: WARNING_CONFOUNDED (p=0.008696, V=0.5415)."
+    },
+    {
+      "severity": "MAJOR",
+      "code": "SEX_CHECK_FLAGS",
+      "message": "3 sample(s) flagged by genetic sex-check."
+    },
+    {
+      "severity": "MAJOR",
+      "code": "SUSPECTED_LONGITUDINAL_SWAPS",
+      "message": "1 same-subject longitudinal pair(s) correlate below cohort median."
+    }
+  ],
+  "handoff_items": {
+    "blind_spots": [
+      "Duplicate subjects were deduplicated using raw file order because no --timepoint-col was supplied.",
+      "Same-sex sample swaps (Female<->Female or Male<->Male) CANNOT be detected by XIST/Y-chr expression; requires SNP fingerprinting (e.g., Somalier/VerifyBamID) from BAM/FASTQ.",
+      "Unmeasured clinical/experimental confounders (medication, severity, onset time, comorbidities, operator) are NOT audited unless supplied as metadata columns.",
+      "Assay-specific upstream QC (FASTQ adapter/base quality, RNA RIN/DV200, LC-MS retention drift, VCF build/MAPQ=0 mappability) requires external upstream checks."
+    ],
+    "counterfactual_qc_questions": [
+      "Does the primary result hold after excluding 3 flagged sex-check/contamination sample(s)?",
+      "Does excluding flagged low-depth/complexity or robust-PCA outlier records change headline rankings?"
+    ]
+  }
+}

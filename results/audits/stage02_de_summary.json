@@ -1,0 +1,171 @@
+{
+  "schema_version": "3.0",
+  "stage": "02b_pseudobulk_vs_pseudoreplication",
+  "generated_at_utc": "2026-12-30T15:51:15.224515+00:00",
+  "cohort": "PerioVsNormal_N26_clean (19 normal, 7 periodontitis true patients; excludes Huang + Pagella_5)",
+  "focal_cell_types": [
+    "fibroblast",
+    "endothelial cell of venule",
+    "plasma cell",
+    "keratinocyte",
+    "helper T cell",
+    "macrophage"
+  ],
+  "min_cells_per_unit": 20,
+  "gene_filter": ">= 10 raw counts in >= 5 true patients",
+  "lfc_shrinkage": true,
+  "summary_by_cell_type": [
+    {
+      "cell_type": "fibroblast",
+      "n_cells": 17446,
+      "n_true_patients": 26,
+      "n_normal_pt": 19,
+      "n_perio_pt": 7,
+      "n_naive_libs": 29,
+      "n_genes_tested": 12930,
+      "m1_formula": "~ Study + assay + disease",
+      "tier1_wilcox_padj05": 11715,
+      "tier1_wilcox_padj05_lfc1": 2237,
+      "tier2_naivelib_padj05": 593,
+      "tier2_naivelib_padj05_lfc1": 249,
+      "tier3_truept_padj05": 493,
+      "tier3_truept_padj05_lfc1": 222,
+      "inflation_wilcox_vs_truept_padj05": 23.76,
+      "inflation_wilcox_vs_truept_lfc1": 10.08
+    },
+    {
+      "cell_type": "endothelial cell of venule",
+      "n_cells": 15431,
+      "n_true_patients": 25,
+      "n_normal_pt": 18,
+      "n_perio_pt": 7,
+      "n_naive_libs": 28,
+      "n_genes_tested": 12002,
+      "m1_formula": "~ Study + assay + disease",
+      "tier1_wilcox_padj05": 10044,
+      "tier1_wilcox_padj05_lfc1": 1993,
+      "tier2_naivelib_padj05": 722,
+      "tier2_naivelib_padj05_lfc1": 203,
+      "tier3_truept_padj05": 691,
+      "tier3_truept_padj05_lfc1": 220,
+      "inflation_wilcox_vs_truept_padj05": 14.54,
+      "inflation_wilcox_vs_truept_lfc1": 9.06
+    },
+    {
+      "cell_type": "plasma cell",
+      "n_cells": 11707,
+      "n_true_patients": 23,
+      "n_normal_pt": 16,
+      "n_perio_pt": 7,
+      "n_naive_libs": 26,
+      "n_genes_tested": 6246,
+      "m1_formula": "~ Study + assay + disease",
+      "tier1_wilcox_padj05": 6085,
+      "tier1_wilcox_padj05_lfc1": 1471,
+      "tier2_naivelib_padj05": 620,
+      "tier2_naivelib_padj05_lfc1": 474,
+      "tier3_truept_padj05": 654,
+      "tier3_truept_padj05_lfc1": 535,
+      "inflation_wilcox_vs_truept_padj05": 9.3,
+      "inflation_wilcox_vs_truept_lfc1": 2.75
+    },
+    {
+      "cell_type": "keratinocyte",
+      "n_cells": 7606,
+      "n_true_patients": 25,
+      "n_normal_pt": 18,
+      "n_perio_pt": 7,
+      "n_naive_libs": 28,
+      "n_genes_tested": 11209,
+      "m1_formula": "~ Study + assay + disease",
+      "tier1_wilcox_padj05": 5285,
+      "tier1_wilcox_padj05_lfc1": 1139,
+      "tier2_naivelib_padj05": 861,
+      "tier2_naivelib_padj05_lfc1": 433,
+      "tier3_truept_padj05": 879,
+      "tier3_truept_padj05_lfc1": 438,
+      "inflation_wilcox_vs_truept_padj05": 6.01,
+      "inflation_wilcox_vs_truept_lfc1": 2.6
+    },
+    {
+      "cell_type": "helper T cell",
+      "n_cells": 7240,
+      "n_true_patients": 22,
+      "n_normal_pt": 15,
+      "n_perio_pt": 7,
+      "n_naive_libs": 25,
+      "n_genes_tested": 6592,
+      "m1_formula": "~ Study + assay + disease",
+      "tier1_wilcox_padj05": 2762,
+      "tier1_wilcox_padj05_lfc1": 271,
+      "tier2_naivelib_padj05": 75,
+      "tier2_naivelib_padj05_lfc1": 29,
+      "tier3_truept_padj05": 86,
+      "tier3_truept_padj05_lfc1": 33,
+      "inflation_wilcox_vs_truept_padj05": 32.12,
+      "inflation_wilcox_vs_truept_lfc1": 8.21
+    },
+    {
+      "cell_type": "macrophage",
+      "n_cells": 1992,
+      "n_true_patients": 21,
+      "n_normal_pt": 14,
+      "n_perio_pt": 7,
+      "n_naive_libs": 23,
+      "n_genes_tested": 5585,
+      "m1_formula": "~ Study + assay + disease",
+      "tier1_wilcox_padj05": 4449,
+      "tier1_wilcox_padj05_lfc1": 937,
+      "tier2_naivelib_padj05": 20,
+      "tier2_naivelib_padj05_lfc1": 11,
+      "tier3_truept_padj05": 17,
+      "tier3_truept_padj05_lfc1": 9,
+      "inflation_wilcox_vs_truept_padj05": 261.71,
+      "inflation_wilcox_vs_truept_lfc1": 104.11
+    }
+  ],
+  "null_calibration": {
+    "fibroblast": {
+      "Cell_Wilcoxon": {
+        "n_perms": 50,
+        "median_fp_padj05": 9387.5,
+        "mean_fp_padj05": 8660.4,
+        "max_fp_padj05": 12316,
+        "median_fp_padj05_lfc1": 325.5,
+        "median_frac_p05": 0.7444
+      },
+      "TruePt_PyDESeq2": {
+        "n_perms": 25,
+        "median_fp_padj05": 0.0,
+        "mean_fp_padj05": 2.8,
+        "max_fp_padj05": 65,
+        "median_fp_padj05_lfc1": 0.0,
+        "median_frac_p05": 0.0359
+      }
+    },
+    "keratinocyte": {
+      "Cell_Wilcoxon": {
+        "n_perms": 50,
+        "median_fp_padj05": 8810.0,
+        "mean_fp_padj05": 7711.5,
+        "max_fp_padj05": 10544,
+        "median_fp_padj05_lfc1": 927.5,
+        "median_frac_p05": 0.7978
+      },
+      "TruePt_PyDESeq2": {
+        "n_perms": 25,
+        "median_fp_padj05": 0.0,
+        "mean_fp_padj05": 8.0,
+        "max_fp_padj05": 63,
+        "median_fp_padj05_lfc1": 0.0,
+        "median_frac_p05": 0.0555
+      }
+    }
+  },
+  "elapsed_seconds": 3743.1,
+  "ram_budget": {
+    "limit_gb": 10.0,
+    "peak_rss_gb": 2.6029,
+    "within_budget": true
+  }
+}

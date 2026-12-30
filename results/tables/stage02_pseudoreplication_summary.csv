@@ -1,0 +1,7 @@
+cell_type,n_cells,n_true_patients,n_normal_pt,n_perio_pt,n_naive_libs,n_genes_tested,m1_formula,tier1_wilcox_padj05,tier1_wilcox_padj05_lfc1,tier2_naivelib_padj05,tier2_naivelib_padj05_lfc1,tier3_truept_padj05,tier3_truept_padj05_lfc1,inflation_wilcox_vs_truept_padj05,inflation_wilcox_vs_truept_lfc1
+fibroblast,17446,26,19,7,29,12930,~ Study + assay + disease,11715,2237,593,249,493,222,23.76,10.08
+endothelial cell of venule,15431,25,18,7,28,12002,~ Study + assay + disease,10044,1993,722,203,691,220,14.54,9.06
+plasma cell,11707,23,16,7,26,6246,~ Study + assay + disease,6085,1471,620,474,654,535,9.3,2.75
+keratinocyte,7606,25,18,7,28,11209,~ Study + assay + disease,5285,1139,861,433,879,438,6.01,2.6
+helper T cell,7240,22,15,7,25,6592,~ Study + assay + disease,2762,271,75,29,86,33,32.12,8.21
+macrophage,1992,21,14,7,23,5585,~ Study + assay + disease,4449,937,20,11,17,9,261.71,104.11

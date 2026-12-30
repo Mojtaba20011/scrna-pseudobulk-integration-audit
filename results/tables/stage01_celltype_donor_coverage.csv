@@ -1,0 +1,28 @@
+cell_type,total_cells_all34,median_cells_per_pt_N27,N27_norm_ge10,N27_perio_ge10,N27_norm_ge20,N27_perio_ge20,N27_norm_ge50,N27_perio_ge50,N22_norm_ge20,N22_perio_ge20,powered_N27_ge20_n10_p5
+fibroblast,17533,403.0,20,7,20,7,17,7,15,7,True
+endothelial cell of venule,15819,450.0,20,7,19,7,18,5,14,7,True
+plasma cell,12335,100.0,17,7,16,7,12,7,14,7,True
+keratinocyte,9699,173.0,18,7,18,7,17,5,15,7,True
+helper T cell,7997,146.0,18,7,15,7,14,6,14,7,True
+T cell,6291,87.0,18,7,16,6,12,5,14,6,True
+capillary endothelial cell,4011,127.0,19,5,18,5,14,5,14,5,True
+mast cell,3825,103.0,15,7,14,7,13,5,14,7,True
+pericyte,3322,95.0,19,6,18,6,15,4,14,6,True
+B cell,3248,27.0,11,7,7,7,3,6,7,7,False
+endothelial cell of artery,3117,95.0,19,5,18,5,14,5,14,5,True
+vascular associated smooth muscle cell,3001,91.0,20,6,19,6,16,4,14,6,True
+conventional dendritic cell,2188,45.0,16,7,14,7,7,6,14,7,True
+macrophage,2129,45.0,17,7,14,7,6,6,13,7,True
+neutrophil,1836,34.0,15,7,11,7,4,7,11,7,True
+endothelial cell of lymphatic vessel,1831,39.0,14,4,14,2,9,1,14,2,False
+mucosal-associated invariant T cell,1617,27.0,13,5,11,5,3,4,11,5,True
+gamma-delta T cell,1249,18.0,14,6,8,5,3,4,8,5,False
+natural killer cell,1235,20.0,17,7,10,5,3,3,10,5,True
+mature NK T cell,1043,17.0,14,5,8,4,2,4,8,4,False
+regulatory T cell,1018,13.0,10,6,6,5,2,3,6,5,False
+T-helper 17 cell,625,13.0,11,5,7,4,1,1,7,4,False
+plasmacytoid dendritic cell,605,5.0,5,5,1,4,1,2,1,4,False
+Langerhans cell,149,3.0,3,0,0,0,0,0,0,0,False
+melanocyte,127,1.0,5,0,2,0,0,0,2,0,False
+Schwann cell,49,1.0,0,0,0,0,0,0,0,0,False
+Merkel cell,19,0.0,1,0,0,0,0,0,0,0,False

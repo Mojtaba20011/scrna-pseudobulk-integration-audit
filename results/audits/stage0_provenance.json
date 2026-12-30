@@ -1,0 +1,31 @@
+{
+  "schema_version": "3.0",
+  "stage": "00_data_acquisition_and_provenance",
+  "dataset_name": "Human Periodontitis Integrated Multi-Study scRNA-seq Meta-Atlas",
+  "cellxgene_collection_title": "An Integrated Single Cell Atlas of Human Periodontitis",
+  "cellxgene_dataset_title": "An Integrated Single Cell Meta-atlas of Human Periodontitis",
+  "cellxgene_collection_id": "71f4bccf-53d4-4c12-9e80-e73bfb89e398",
+  "cellxgene_dataset_id": "9fcb0b73-c734-40a5-be9c-ace7eea401c9",
+  "cellxgene_dataset_version_id": "36dc2cf2-c46e-40f9-a764-78ca40485490",
+  "cellxgene_schema_version": "7.1.0",
+  "official_pubmed_title": "Single-cell and spatially resolved interactomics of tooth-associated keratinocytes in periodontitis.",
+  "journal": "Nature Communications",
+  "published_date": "2024-06-14",
+  "pmid": "38876998",
+  "pmcid": "PMC11178863",
+  "doi": "10.1038/s41467-024-49037-y",
+  "upstream_geo_series": [
+    "GSE152042",
+    "GSE161267",
+    "GSE164241"
+  ],
+  "access_tier": "open_public",
+  "license": "CC-BY-4.0",
+  "source_url": "https://datasets.cellxgene.cziscience.com/36dc2cf2-c46e-40f9-a764-78ca40485490.h5ad",
+  "expected_bytes": 705007195,
+  "local_path": "data/raw/periodontitis_meta_atlas.h5ad",
+  "actual_bytes": 705007195,
+  "byte_match": true,
+  "sha256": "74ce0ce4ab2ba1c3a5002a5fcfb5fc6aa9e66a21bd86adee870c89b17c45744b",
+  "verified_at_utc": "2026-12-30T13:44:06.815779+00:00"
+}

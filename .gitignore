@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large bioinformatics and single-cell artifacts (> 20 MB / reproducible via 00_fetch_data.py)
+*.h5ad
+*.h5
+*.loom
+*.mtx
+*.mtx.gz
+*.rds
+*.rds.gz
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/manifest_sha256.json
+data/processed/*
+!data/processed/.gitkeep
+
+# Compressed / raw sequencing files
+*.fastq*
+*.fq*
+*.bam
+*.bai
+*.sam
+*.vcf.gz
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Internal oral-defense / Reviewer #2 notes (local-only)
+*reviewer2_critic_report*.md

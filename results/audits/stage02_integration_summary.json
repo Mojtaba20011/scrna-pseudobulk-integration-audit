@@ -1,0 +1,180 @@
+{
+  "schema_version": "3.0",
+  "stage": "02a_integration_benchmark",
+  "generated_at_utc": "2026-12-30T16:17:13.437723+00:00",
+  "cohort": "PerioVsNormal_N26_clean",
+  "n_cells": 98983,
+  "n_libraries": 29,
+  "n_true_patients": 26,
+  "n_hvg": 3000,
+  "n_latent": 30,
+  "batch_key": "Study | assay",
+  "batch_counts": {
+    "Williams | 10x 3' v2": 44005,
+    "Williams | 10x 3' v3": 42133,
+    "Caetano | 10x 3' v3": 10063,
+    "Pagella | 10x 3' v2": 2782
+  },
+  "seed": 42,
+  "harmony": {
+    "elapsed_seconds": 28.69,
+    "max_iter_harmony": 20
+  },
+  "scvi": {
+    "accelerator": "gpu",
+    "gpu_device": "NVIDIA GeForce RTX 5060",
+    "torch_version": "2.11.0+cu128",
+    "cuda_version": "12.8",
+    "scvi_version": "1.5.3",
+    "n_layers": 2,
+    "gene_likelihood": "nb",
+    "max_epochs": 120,
+    "epochs_run": 120,
+    "batch_size": 256,
+    "final_val_elbo": 555.31,
+    "elapsed_seconds": 957.85,
+    "reproducibility_note": "Explicit seeds set (scvi/torch/numpy=42); minor cuDNN run-to-run floating-point tolerance may occur on Blackwell RTX 5060."
+  },
+  "scib_metrics_config": {
+    "bio_conservation": [
+      "isolated_labels",
+      "nmi_ari_cluster_labels_kmeans",
+      "silhouette_label",
+      "clisi_knn"
+    ],
+    "batch_correction": [
+      "bras",
+      "ilisi_knn",
+      "graph_connectivity",
+      "pcr_comparison"
+    ],
+    "disabled_metrics": {
+      "kbet_per_label": "Disabled to avoid instability on very rare labels (e.g. Merkel cell n=19) and keep runtime deterministic.",
+      "sbee": "Optional default False in scib-metrics 0.6.3."
+    },
+    "elapsed_seconds": 1443.18,
+    "scib_reused_from_csv": true
+  },
+  "scib_raw_scores": {
+    "X_pca_unintegrated": {
+      "Isolated labels": "0.6242503",
+      "KMeans NMI": "0.7437704182646154",
+      "KMeans ARI": "0.5122437196489646",
+      "Silhouette label": "0.5782351",
+      "cLISI": "1.0",
+      "BRAS": "0.6818176",
+      "iLISI": "0.04532075",
+      "Graph connectivity": "0.9679923482402225",
+      "PCR comparison": "0.0",
+      "Batch correction": "0.4237826721783494",
+      "Bio conservation": "0.6916999340057373",
+      "Total": "0.5845330292747821"
+    },
+    "X_harmony": {
+      "Isolated labels": "0.6335101",
+      "KMeans NMI": "0.748523884428482",
+      "KMeans ARI": "0.5224365277065686",
+      "Silhouette label": "0.5972121",
+      "cLISI": "1.0",
+      "BRAS": "0.82840073",
+      "iLISI": "0.21244097",
+      "Graph connectivity": "0.9509510361888874",
+      "PCR comparison": "0.4021267308707306",
+      "Batch correction": "0.5984798664265408",
+      "Bio conservation": "0.7003365516662597",
+      "Total": "0.6595938775703722"
+    },
+    "X_scvi": {
+      "Isolated labels": "0.7283285",
+      "KMeans NMI": "0.7288734554643282",
+      "KMeans ARI": "0.45840352114741895",
+      "Silhouette label": "0.53377616",
+      "cLISI": "0.99914485",
+      "BRAS": "0.8638917",
+      "iLISI": "0.11831733",
+      "Graph connectivity": "0.9551463950498084",
+      "PCR comparison": "0.5216259663381433",
+      "Batch correction": "0.6147453470503648",
+      "Bio conservation": "0.6897053241729736",
+      "Total": "0.65972133332393"
+    },
+    "Metric Type": {
+      "Isolated labels": "Bio conservation",
+      "KMeans NMI": "Bio conservation",
+      "KMeans ARI": "Bio conservation",
+      "Silhouette label": "Bio conservation",
+      "cLISI": "Bio conservation",
+      "BRAS": "Batch correction",
+      "iLISI": "Batch correction",
+      "Graph connectivity": "Batch correction",
+      "PCR comparison": "Batch correction",
+      "Batch correction": "Aggregate score",
+      "Bio conservation": "Aggregate score",
+      "Total": "Aggregate score"
+    }
+  },
+  "scib_scaled_scores": {
+    "X_pca_unintegrated": {
+      "Isolated labels": "0.6242503",
+      "KMeans NMI": "0.7437704182646154",
+      "KMeans ARI": "0.5122437196489646",
+      "Silhouette label": "0.5782351",
+      "cLISI": "1.0",
+      "BRAS": "0.6818176",
+      "iLISI": "0.04532075",
+      "Graph connectivity": "0.9679923482402225",
+      "PCR comparison": "0.0",
+      "Batch correction": "0.4237826721783494",
+      "Bio conservation": "0.6916999340057373",
+      "Total": "0.5845330292747821"
+    },
+    "X_harmony": {
+      "Isolated labels": "0.6335101",
+      "KMeans NMI": "0.748523884428482",
+      "KMeans ARI": "0.5224365277065686",
+      "Silhouette label": "0.5972121",
+      "cLISI": "1.0",
+      "BRAS": "0.82840073",
+      "iLISI": "0.21244097",
+      "Graph connectivity": "0.9509510361888874",
+      "PCR comparison": "0.4021267308707306",
+      "Batch correction": "0.5984798664265408",
+      "Bio conservation": "0.7003365516662597",
+      "Total": "0.6595938775703722"
+    },
+    "X_scvi": {
+      "Isolated labels": "0.7283285",
+      "KMeans NMI": "0.7288734554643282",
+      "KMeans ARI": "0.45840352114741895",
+      "Silhouette label": "0.53377616",
+      "cLISI": "0.99914485",
+      "BRAS": "0.8638917",
+      "iLISI": "0.11831733",
+      "Graph connectivity": "0.9551463950498084",
+      "PCR comparison": "0.5216259663381433",
+      "Batch correction": "0.6147453470503648",
+      "Bio conservation": "0.6897053241729736",
+      "Total": "0.65972133332393"
+    },
+    "Metric Type": {
+      "Isolated labels": "Bio conservation",
+      "KMeans NMI": "Bio conservation",
+      "KMeans ARI": "Bio conservation",
+      "Silhouette label": "Bio conservation",
+      "cLISI": "Bio conservation",
+      "BRAS": "Batch correction",
+      "iLISI": "Batch correction",
+      "Graph connectivity": "Batch correction",
+      "PCR comparison": "Batch correction",
+      "Batch correction": "Aggregate score",
+      "Bio conservation": "Aggregate score",
+      "Total": "Aggregate score"
+    }
+  },
+  "elapsed_seconds": 1244.6,
+  "ram_budget": {
+    "limit_gb": 10.0,
+    "peak_rss_gb": 1.9313,
+    "within_budget": true
+  }
+}

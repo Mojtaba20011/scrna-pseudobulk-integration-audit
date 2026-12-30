@@ -1,0 +1,9 @@
+{
+  "file": "data/raw/periodontitis_meta_atlas.h5ad",
+  "source_url": "https://datasets.cellxgene.cziscience.com/36dc2cf2-c46e-40f9-a764-78ca40485490.h5ad",
+  "expected_bytes": 705007195,
+  "actual_bytes": 705007195,
+  "byte_match": true,
+  "sha256": "74ce0ce4ab2ba1c3a5002a5fcfb5fc6aa9e66a21bd86adee870c89b17c45744b",
+  "verified_at_utc": "2026-12-30T13:44:06.815779+00:00"
+}

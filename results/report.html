@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Periodontitis scRNA-seq: Pseudoreplication, Integration, and Communication Audit</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.58;
+    color: #4f4f4f;
+    background: #e7e7e7;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    margin: 0 auto;
+    padding: 44px 22px 56px;
+    max-width: 760px;
+  }
+  a { color: #d5000d; text-decoration: none; }
+  a:hover { color: #c5000c; text-decoration: underline; }
+  h1, h2, h3 { color: #303030; font-weight: bold; line-height: 1.25; }
+  h1 { font-size: 29px; margin: 0 0 12px; }
+  h2 { font-size: 21px; margin: 34px 0 10px; scroll-margin-top: 18px; }
+  h3 { font-size: 17px; margin: 22px 0 8px; }
+  p { margin: 10px 0 16px; text-align: justify; text-justify: inter-word; }
+  ul { margin: 8px 0 16px; padding-left: 22px; }
+  li { margin: 5px 0; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+    font-size: 0.92em;
+    color: #222;
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-shadow: none;
+  }
+  .doc-title-block { text-align: center; margin-bottom: 26px; }
+  .doc-title-block h1 { text-align: center; margin-bottom: 12px; }
+  .doc-author { font-size: 15px; color: #303030; margin: 4px 0; }
+  .doc-affiliation { font-size: 14px; color: #555; margin: 2px 0; }
+  .doc-date { font-size: 14px; color: #555; margin: 12px 0 0; }
+  .print-link {
+    margin-left: 10px; cursor: pointer; background: none; border: none; padding: 0;
+    font: inherit; color: #d5000d; text-shadow: none;
+  }
+  .print-link:hover { text-decoration: underline; }
+  .toc { margin: 18px 0 26px; line-height: 1.75; }
+  .alert {
+    background: #f8f8f8;
+    border: 1px solid #bababa;
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin: 18px 0;
+    text-shadow: none;
+  }
+  .alert strong { color: #222; }
+  .table-wrap { overflow-x: auto; margin: 16px 0 22px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid #d4d4d4;
+    background: #f8f8f8;
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: none;
+  }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #d4d4d4; text-align: left; vertical-align: top; }
+  th { background: #efefef; color: #222; font-weight: bold; }
+  tr:last-child td { border-bottom: none; }
+  figure { margin: 20px 0 24px; text-align: center; }
+  figure img {
+    width: 100%; height: auto; border: 1px solid #c6c6c6; border-radius: 3px;
+    background: #fff; cursor: zoom-in;
+  }
+  figcaption { font-size: 13px; color: #555; margin-top: 8px; text-align: left; line-height: 1.45; }
+  .badge {
+    display: inline-block; padding: 2px 7px; border-radius: 3px; font-size: 11px;
+    font-weight: bold; letter-spacing: 0.02em; text-shadow: none; white-space: nowrap;
+  }
+  .badge.robust { background: #e1f4ec; color: #0a6345; border: 1px solid #9fd7bf; }
+  .badge.context { background: #e3f2fa; color: #0b5d85; border: 1px solid #9ecae1; }
+  .badge.fragile { background: #fdf3dc; color: #8a5a00; border: 1px solid #e6c67c; }
+  .badge.artifact { background: #fce6e1; color: #8c2312; border: 1px solid #e0a599; }
+  .lightbox {
+    display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
+    z-index: 9999; align-items: center; justify-content: center; padding: 24px;
+    cursor: zoom-out; text-shadow: none;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 94vh; background: #fff; border-radius: 4px; }
+  .doc-footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid #bababa; font-size: 13px; color: #555; }
+  @media print {
+    body { background: #fff; color: #111; text-shadow: none; max-width: 100%; padding: 0; }
+    .print-link, .lightbox { display: none !important; }
+    figure img { break-inside: avoid; }
+    table { break-inside: avoid; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="doc-title-block">
+  <h1>Human Periodontitis scRNA-seq: Pseudoreplication, Integration, and Communication Audit</h1>
+  <p class="doc-author"><b>Mojtaba Rahmati</b> (<a href="mailto:mojtaba.rahmati.2001@gmail.com">mojtaba.rahmati.2001@gmail.com</a>)</p>
+  <p class="doc-affiliation">Dataset: CZ CELLxGENE <code>9fcb0b73-c734-40a5-be9c-ace7eea401c9</code> &middot; Easter et al., <em>Nature Communications</em> 2024</p>
+  <p class="doc-affiliation">PMID <code>38876998</code> &middot; PMCID <code>PMC11178863</code> &middot; DOI <code>10.1038/s41467-024-49037-y</code> &middot; License: <code>CC-BY-4.0</code></p>
+  <p class="doc-date">Reproducible scRNA-seq Audit Report &middot; <code>105,918</code> raw cells &rarr; <code>98,983</code> clean cells (<code>26</code> patients)
+    <button type="button" class="print-link" onclick="window.print()">Print / Save PDF</button>
+  </p>
+</div>
+
+<p><strong>Summary.</strong> We audited the open-access human periodontitis single-cell RNA-seq meta-atlas across four independent cohorts (<code>Williams</code>, <code>Caetano</code>, <code>Pagella</code>, <code>Huang</code>) and two 10x chemistries (<code>10x 3' v2</code>, <code>10x 3' v3</code>). Pre-modeling forensics caught five structural hazards before differential testing: complete study confounding in gingivitis (<code>Huang</code>), cryptic multi-biopsy pseudoreplication in two <code>Williams</code> patients (<code>PD161</code>, <code>PD164</code>), four reciprocal sex-label swaps (<code>Caetano 35/37</code>, <code>Huang ATL02/ATL05</code>), one mixed-sex pooled library (<code>Pagella 5</code>), and <code>v2/v3</code> chemistry imbalance. On the clean cohort (<code>98,983</code> cells, <code>26</code> single-donor patients), naive cell-level Wilcoxon testing inflated differential expression calls by <code>6.0&times;</code> to <code>261.7&times;</code> and produced <code>8,810.0</code> to <code>9,387.5</code> median null false positives under within-study donor permutation, compared with <code>0.0</code> median false positives for donor-level <code>PyDESeq2</code>. Integration benchmarking on an NVIDIA RTX 5060 showed a near-tie in total <code>scIB</code> score between <code>scVI</code> (<code>0.6597</code>) and <code>Harmony</code> (<code>0.6596</code>), reflecting a clear trade-off among batch correction, biological conservation, and runtime (<code>33.4&times;</code> faster with <code>Harmony</code>).</p>
+
+<div class="toc">
+  <strong>Table of contents:</strong>
+  <a href="#sec1">1. Provenance &amp; Pre-Modeling Forensics</a> &middot;
+  <a href="#sec2">2. Integration Trade-Off (Harmony vs. scVI)</a> &middot;
+  <a href="#sec3">3. Pseudoreplication vs. Donor-Level PyDESeq2</a> &middot;
+  <a href="#sec4">4. Compositional Shifts &amp; Cell-Cell Communication</a> &middot;
+  <a href="#sec5">5. Hypothesis Audit &amp; 4-Tier Verdicts</a> &middot;
+  <a href="#sec6">6. Limitations and Untested Space</a>
+</div>
+
+<h2 id="sec1">1. Provenance &amp; Pre-Modeling Forensics</h2>
+<p>Raw counts were fetched from CZ CELLxGENE Discover (<code>705,007,195</code> bytes; SHA-256 <code>74ce0ce4ab2ba1c3a5002a5fcfb5fc6aa9e66a21bd86adee870c89b17c45744b</code>). Full-matrix scale verification confirmed that <code>adata.X</code> is log-normalized (integer fraction <code>0.0</code>), whereas <code>adata.raw.X</code> stores exact non-negative integer UMI counts (<code>exact_integer_fraction = 1.0</code>, zero negative/NaN/Inf entries, <code>zero_sum_cells = 0</code>, <code>zero_sum_genes = 4,562</code>). Peak host RSS stayed at <code>1.759 GB</code> during metadata forensics, well below the <code>10.0 GB</code> memory budget.</p>
+
+<div class="alert">
+  <strong>Key Metadata Traps Resolved Before Modeling:</strong>
+  <ul>
+    <li><strong>Reciprocal sex-label swaps (<code>4/29</code> labeled libraries):</strong> <code>Williams</code> was <code>21/21</code> concordant. Both <code>Caetano</code> (<code>35</code>: reported female, <code>90.4% chrY_only</code>; <code>37</code>: reported male, <code>78.2% XIST_only</code>) and <code>Huang</code> (<code>ATL02</code>: reported male, <code>77.4% XIST_only</code>; <code>ATL05</code>: reported female, <code>85.8% chrY_only</code>) contained reciprocal swaps. Disease labels for <code>Caetano 35</code> (<code>Healthy 2</code>) and <code>Caetano 37</code> (<code>Mild Periodontitis</code>) matched GEO <code>GSE152042</code> and pseudobulk PC2; models therefore use <code>sex_molecular</code>.</li>
+    <li><strong>Mixed-sex pooled library (<code>Pagella 5</code>):</strong> <code>Pagella_GSE161267_GSM4904138</code> (<code>348</code> cells, reported <code>unknown</code>) contained <code>20.1% XIST_only</code> and <code>43.1% chrY_only</code> cells (<code>both = 0.9%</code>), violating single-donor independence. It was excluded from single-donor analyses.</li>
+    <li><strong>Multi-biopsy patient collapse (<code>34 &rarr; 31</code> patients):</strong> <code>PD161</code>/<code>PD161b</code> and <code>PD164</code>/<code>PD164b</code>/<code>PD164c</code> share identical demographics with zero contradictions and were summed to <code>true_patient_id</code>.</li>
+    <li><strong>Complete confounding (<code>Huang == gingivitis</code>):</strong> All four gingivitis patients come from <code>Huang</code>, causing rank deficiency (<code>rank = 5 &lt; p = 6</code>) in <code>~ Study + disease</code>. Gingivitis was excluded from primary DE testing.</li>
+    <li><strong>Clean primary design:</strong> <code>PerioVsNormal_N26_clean</code> (<code>19</code> normal, <code>7</code> periodontitis; formula <code>~ Study + assay + disease</code>) is full rank (<code>rank = 5, p = 5, max VIF = 2.484</code>).</li>
+  </ul>
+</div>
+
+<figure>
+  <img src="figures/fig00_stage01_metadata_forensics.png" alt="Pre-modeling metadata forensics four-panel figure" onclick="openLightbox(this.src)">
+  <figcaption><strong>Figure 1.</strong> Pre-modeling metadata forensics across the full periodontitis meta-atlas (<code>105,918</code> cells, <code>34</code> libraries, <code>31</code> true patients). (A) Study-by-disease counts highlighting complete confounding in <code>Huang</code> gingivitis. (B) Cell-verified <code>XIST</code> vs. <code>chrY</code> panel identifying four reciprocal swaps and the mixed-sex pool <code>Pagella 5</code>. (C) Pseudobulk PCA with <code>PD161</code>/<code>PD164</code> multi-biopsy libraries labeled. (D) True-patient coverage at &ge;20 cells per lineage (<code>16/27</code> powered). Vector SVG: <a href="figures/fig00_stage01_metadata_forensics.svg">download SVG</a>.</figcaption>
+</figure>
+
+<h2 id="sec2">2. Integration Trade-Off (Harmony vs. scVI on RTX 5060)</h2>
+<p>We benchmarked unintegrated 30-PC PCA, <code>Harmony</code> (CPU), and <code>scVI</code> (2 layers, negative binomial likelihood, 30 latent dimensions, trained on an NVIDIA GeForce RTX 5060 with <code>torch==2.11.0+cu128</code>, <code>cuda==12.8</code>, <code>max_epochs=120</code>, <code>val_ELBO=555.31</code>) across four <code>Study | assay</code> batches on <code>98,983</code> cells and <code>3,000</code> HVGs. Both methods improved the aggregate <code>scIB</code> score by <code>+0.075</code> over unintegrated PCA, arriving at a numerical tie that reflects a practical engineering trade-off rather than a single winner.</p>
+
+<div class="table-wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Embedding</th>
+      <th>Batch (40%)</th>
+      <th>Bio (60%)</th>
+      <th>Total scIB</th>
+      <th>Isolated Labels</th>
+      <th>PCR</th>
+      <th>Runtime (s)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Unintegrated PCA</td>
+      <td>0.4238</td>
+      <td>0.6917</td>
+      <td><strong>0.5845</strong></td>
+      <td>0.6243</td>
+      <td>0.0000</td>
+      <td>baseline</td>
+    </tr>
+    <tr>
+      <td>Harmony (CPU)</td>
+      <td>0.5985</td>
+      <td>0.7003</td>
+      <td><strong>0.6596</strong></td>
+      <td>0.6335</td>
+      <td>0.4021</td>
+      <td>28.7</td>
+    </tr>
+    <tr>
+      <td>scVI (RTX 5060 GPU)</td>
+      <td>0.6147</td>
+      <td>0.6897</td>
+      <td><strong>0.6597</strong></td>
+      <td>0.7283</td>
+      <td>0.5216</td>
+      <td>957.9</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p><code>scVI</code> achieved higher batch correction (<code>0.6147</code> vs. <code>0.5985</code>; PCR <code>0.5216</code> vs. <code>0.4021</code>) and stronger isolated-label preservation (<code>0.7283</code> vs. <code>0.6335</code>). <code>Harmony</code> retained slightly higher overall biological conservation (<code>0.7003</code> vs. <code>0.6897</code>) and ran <code>33.4&times;</code> faster (<code>28.7 s</code> vs. <code>957.9 s</code>). <code>kbet_per_label</code> and <code>sbee</code> were disabled explicitly to avoid instability on rare labels such as <code>Merkel cell</code>; <code>scVI</code> ran with <code>torch.set_float32_matmul_precision("medium")</code> (TF32) and explicit seeds (<code>42</code>).</p>
+
+<figure>
+  <img src="figures/fig01_harmony_vs_scvi_benchmark.png" alt="Harmony vs scVI RTX 5060 integration benchmark" onclick="openLightbox(this.src)">
+  <figcaption><strong>Figure 2.</strong> Multi-batch integration benchmark on <code>PerioVsNormal_N26_clean</code> (<code>98,983</code> cells, <code>26</code> true patients, <code>4</code> batches). Top row: UMAPs colored by <code>batch_key</code> for unintegrated PCA (A), <code>Harmony</code> (B), and <code>scVI</code> (C). Bottom row: major cell-type structure for <code>Harmony</code> (D) and <code>scVI</code> (E), plus the raw <code>scIB</code> scorecard (F). Vector SVG: <a href="figures/fig01_harmony_vs_scvi_benchmark.svg">download SVG</a>.</figcaption>
+</figure>
+
+<h2 id="sec3">3. Pseudoreplication vs. Donor-Level PyDESeq2</h2>
+<p>Across six focal gingival lineages spanning stromal, vascular, epithelial, and immune compartments, treating individual cells as independent observations inflated FDR-significant genes by <code>6.0&times;</code> to <code>261.7&times;</code> relative to true-patient <code>PyDESeq2</code> (<code>~ Study + assay + disease</code> with LFC shrinkage). The sharpest cases occurred in <code>macrophage</code> (<code>4,449</code> vs. <code>17</code> DEGs; <code>261.7&times;</code>) and <code>fibroblast</code> (<code>11,715</code> vs. <code>493</code> DEGs; <code>23.8&times;</code>), alongside the epithelial focus lineage <code>keratinocyte</code> (<code>5,285</code> vs. <code>879</code> DEGs; <code>6.0&times;</code>).</p>
+
+<div class="table-wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Cell Type</th>
+      <th>Cells (n)</th>
+      <th>Patients (N)</th>
+      <th>Tier 1: Wilcoxon</th>
+      <th>Tier 2: Lib (n≤29)</th>
+      <th>Tier 3: True-Pt</th>
+      <th>Inflation (T1/T3)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>fibroblast</td>
+      <td>17,446</td>
+      <td>26</td>
+      <td>11,715</td>
+      <td>593</td>
+      <td>493</td>
+      <td>23.8&times;</td>
+    </tr>
+    <tr>
+      <td>endothelial cell of venule</td>
+      <td>15,431</td>
+      <td>25</td>
+      <td>10,044</td>
+      <td>722</td>
+      <td>691</td>
+      <td>14.5&times;</td>
+    </tr>
+    <tr>
+      <td>plasma cell</td>
+      <td>11,707</td>
+      <td>23</td>
+      <td>6,085</td>
+      <td>620</td>
+      <td>654</td>
+      <td>9.3&times;</td>
+    </tr>
+    <tr>
+      <td>keratinocyte</td>
+      <td>7,606</td>
+      <td>25</td>
+      <td>5,285</td>
+      <td>861</td>
+      <td>879</td>
+      <td>6.0&times;</td>
+    </tr>
+    <tr>
+      <td>helper T cell</td>
+      <td>7,240</td>
+      <td>22</td>
+      <td>2,762</td>
+      <td>75</td>
+      <td>86</td>
+      <td>32.1&times;</td>
+    </tr>
+    <tr>
+      <td>macrophage</td>
+      <td>1,992</td>
+      <td>21</td>
+      <td>4,449</td>
+      <td>20</td>
+      <td>17</td>
+      <td>261.7&times;</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>To verify Type-I error calibration directly, we shuffled disease labels across <code>true_patient_id</code> within each <code>Study</code> and propagated permuted labels to every cell of each patient (<code>B=50</code> for cell-level Wilcoxon; <code>B=25</code> identical permutations for true-patient <code>PyDESeq2</code> with <code>shrink=False</code>, which does not affect Wald p-values or FDR counts). Cell-level Wilcoxon returned a median of <code>9,387.5</code> false positives in <code>fibroblast</code> and <code>8,810.0</code> in <code>keratinocyte</code>, whereas true-patient <code>PyDESeq2</code> maintained a median of <code>0.0</code> false positives in both lineages.</p>
+
+<div class="table-wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Cell Type</th>
+      <th>Wilcoxon Median FP (B=50)</th>
+      <th>Wilcoxon frac(p<0.05)</th>
+      <th>PyDESeq2 Median FP (B=25)</th>
+      <th>PyDESeq2 frac(p<0.05)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>fibroblast</td>
+      <td>9,387.5</td>
+      <td>0.7444</td>
+      <td>0.0</td>
+      <td>0.0359</td>
+    </tr>
+    <tr>
+      <td>keratinocyte</td>
+      <td>8,810.0</td>
+      <td>0.7978</td>
+      <td>0.0</td>
+      <td>0.0555</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Across perturbation models (<code>M2</code> adding <code>sex_molecular</code>, <code>M3</code> shared studies <code>N=22</code>, <code>M4</code> <code>Williams</code> only <code>N=18</code>, <code>M6</code> uncollapsed libraries <code>n&le;29</code>), shrunk LFC rankings correlated strongly with <code>M1</code> (Spearman &rho; = <code>0.87</code> to <code>1.00</code>). Dropping <code>Study</code> and <code>assay</code> adjustment in <code>M5_Unadjusted</code> reduced concordance sharply (&rho; = <code>0.60</code> to <code>0.76</code> in five of six lineages).</p>
+
+<figure>
+  <img src="figures/fig02_pseudoreplication_vs_pseudobulk.png" alt="Pseudoreplication vs true-patient PyDESeq2 and permutation null" onclick="openLightbox(this.src)">
+  <figcaption><strong>Figure 3.</strong> Three-tier pseudoreplication audit across six gingival lineages. (A) Log-scale DEG counts at FDR &lt; 0.05. (B) Within-study donor-label permutation null false positives (<code>B=50</code> Wilcoxon vs. <code>B=25</code> true-patient <code>PyDESeq2</code>). (C) Fibroblast true-patient <code>PyDESeq2</code> volcano plot highlighting <code>CXCL5</code> and <code>IL11</code>. (D) Shrunk <code>log2FC</code> Spearman concordance across model perturbations relative to <code>M1_Primary_N26</code>. Vector SVG: <a href="figures/fig02_pseudoreplication_vs_pseudobulk.svg">download SVG</a>.</figcaption>
+</figure>
+
+<h2 id="sec4">4. Compositional Shifts &amp; Cell-Cell Communication</h2>
+<p>Cell-type abundances were aggregated per patient, transformed with centered log-ratios (CLR, <code>+0.5</code> pseudocount), and tested by OLS (<code>~ Study + assay + disease</code>) against naive cell-level chi-square tests. Lymphatic endothelial depletion (<code>2.17% &rarr; 0.33%</code>) and neutrophil expansion (<code>0.89% &rarr; 4.36%</code>) survived leave-one-donor sensitivity excluding <code>Caetano 38</code> (<code>72.2%</code> plasma cells). By contrast, seven other <code>C1</code>-significant lineages (<code>macrophage</code>, <code>gamma-delta T cell</code>, <code>endothelial cell of venule</code>, <code>plasma cell</code>, <code>endothelial cell of artery</code>, <code>pericyte</code>, and <code>capillary endothelial cell</code>) crossed <code>FDR &ge; 0.05</code> when <code>Caetano 38</code> was held out. In particular, <code>plasma cell</code> enrichment (<code>2.49% &rarr; 11.39%</code>, CLR &beta; = <code>+1.616</code>) moved from <code>C1 FDR = 0.0313</code> to <code>0.0662</code>, so we classify it as <code>CONTEXT_OR_PROXY_DEPENDENT</code> rather than a universal cohort hallmark, despite naive cell-level chi-square reporting <code>FDR &lt; 1e-300</code>.</p>
+
+<div class="table-wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Cell Type</th>
+      <th>Normal %</th>
+      <th>Perio %</th>
+      <th>CLR β (N=26)</th>
+      <th>C1 FDR</th>
+      <th>LO-Caetano38 FDR</th>
+      <th>Naive Cell FDR</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>endothelial cell of lymphatic vessel</td>
+      <td>2.17%</td>
+      <td>0.33%</td>
+      <td>-1.427</td>
+      <td>0.0048</td>
+      <td>0.0086</td>
+      <td>3.41e-122</td>
+    </tr>
+    <tr>
+      <td>neutrophil</td>
+      <td>0.89%</td>
+      <td>4.36%</td>
+      <td>+1.082</td>
+      <td>0.0053</td>
+      <td>0.0179</td>
+      <td>2.80e-122</td>
+    </tr>
+    <tr>
+      <td>macrophage</td>
+      <td>1.52%</td>
+      <td>2.92%</td>
+      <td>+0.679</td>
+      <td>0.0313</td>
+      <td>0.0525</td>
+      <td>1.21e-31</td>
+    </tr>
+    <tr>
+      <td>gamma-delta T cell</td>
+      <td>0.77%</td>
+      <td>0.98%</td>
+      <td>+0.569</td>
+      <td>0.0313</td>
+      <td>0.0525</td>
+      <td>2.10e-08</td>
+    </tr>
+    <tr>
+      <td>endothelial cell of venule</td>
+      <td>20.20%</td>
+      <td>8.85%</td>
+      <td>-0.902</td>
+      <td>0.0313</td>
+      <td>0.0525</td>
+      <td>&lt; 1e-300</td>
+    </tr>
+    <tr>
+      <td>plasma cell</td>
+      <td>2.49%</td>
+      <td>11.39%</td>
+      <td>+1.616</td>
+      <td>0.0313</td>
+      <td>0.0662</td>
+      <td>&lt; 1e-300</td>
+    </tr>
+    <tr>
+      <td>endothelial cell of artery</td>
+      <td>3.75%</td>
+      <td>2.39%</td>
+      <td>-0.928</td>
+      <td>0.0313</td>
+      <td>0.0632</td>
+      <td>6.90e-51</td>
+    </tr>
+    <tr>
+      <td>pericyte</td>
+      <td>3.81%</td>
+      <td>1.67%</td>
+      <td>-1.103</td>
+      <td>0.0332</td>
+      <td>0.1041</td>
+      <td>6.48e-76</td>
+    </tr>
+    <tr>
+      <td>capillary endothelial cell</td>
+      <td>5.00%</td>
+      <td>2.93%</td>
+      <td>-0.788</td>
+      <td>0.0459</td>
+      <td>0.0755</td>
+      <td>8.47e-70</td>
+    </tr>
+    <tr>
+      <td>keratinocyte</td>
+      <td>8.61%</td>
+      <td>1.78%</td>
+      <td>-1.450</td>
+      <td>0.0716</td>
+      <td>0.1174</td>
+      <td>&lt; 1e-300</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>For cell-cell communication, <code>LIANA</code> rank-aggregate ran separately on <code>normal</code> (<code>57,730</code> cells, <code>30,614</code> L-R pairs) and <code>periodontitis</code> (<code>36,051</code> cells, <code>49,790</code> L-R pairs) across <code>17</code> major cell types. We then tested the union of the top <code>150</code> interactions from each condition at the <code>true_patient_id</code> level (<code>228</code> axes tested). Thirty-three axes reached <code>C1 FDR &lt; 0.05</code>, and <code>29</code> remained significant with consistent direction across three nested donor models (<code>C1_N26</code>, <code>Shared_N22</code>, and <code>Williams_N18</code>; note that <code>C1_beta == Shared_beta</code> because <code>Pagella</code> donors are all normal, leaving two non-overlapping studies with periodontitis cases: <code>Williams</code> and <code>Caetano</code>). Top axes were led by stromal/vascular collagen-<code>CD93</code>, collagen-<code>CD44</code>, and endothelial-to-neutrophil <code>SELE:CD44</code> signaling.</p>
+
+<div class="table-wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Signaling Axis (Source → Target | L:R)</th>
+      <th>N</th>
+      <th>β_disease</th>
+      <th>C1 FDR</th>
+      <th>Shared FDR</th>
+      <th>Williams FDR</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>vascular associated smooth muscle cell -> endothelial cell of artery | COL1A1:CD93</td>
+      <td>23</td>
+      <td>+4.54</td>
+      <td>7.41e-04</td>
+      <td>0.0015</td>
+      <td>0.0015</td>
+    </tr>
+    <tr>
+      <td>vascular associated smooth muscle cell -> endothelial cell of artery | COL1A2:CD93</td>
+      <td>23</td>
+      <td>+3.83</td>
+      <td>7.41e-04</td>
+      <td>0.0015</td>
+      <td>0.0015</td>
+    </tr>
+    <tr>
+      <td>vascular associated smooth muscle cell -> neutrophil | COL1A1:CD44</td>
+      <td>21</td>
+      <td>+4.33</td>
+      <td>0.0019</td>
+      <td>0.0019</td>
+      <td>0.0040</td>
+    </tr>
+    <tr>
+      <td>fibroblast -> endothelial cell of artery | COL1A1:CD93</td>
+      <td>23</td>
+      <td>+3.53</td>
+      <td>0.0028</td>
+      <td>0.0034</td>
+      <td>0.0040</td>
+    </tr>
+    <tr>
+      <td>vascular associated smooth muscle cell -> neutrophil | COL1A2:CD44</td>
+      <td>21</td>
+      <td>+3.74</td>
+      <td>0.0028</td>
+      <td>0.0032</td>
+      <td>0.0060</td>
+    </tr>
+    <tr>
+      <td>vascular associated smooth muscle cell -> endothelial cell of artery | SPARC:ENG</td>
+      <td>23</td>
+      <td>+3.76</td>
+      <td>0.0028</td>
+      <td>0.0031</td>
+      <td>0.0031</td>
+    </tr>
+    <tr>
+      <td>endothelial cell of venule -> neutrophil | SELE:CD44</td>
+      <td>22</td>
+      <td>+2.68</td>
+      <td>0.0033</td>
+      <td>0.0034</td>
+      <td>0.0076</td>
+    </tr>
+    <tr>
+      <td>vascular associated smooth muscle cell -> macrophage | COL1A1:CD44</td>
+      <td>22</td>
+      <td>+3.68</td>
+      <td>0.0036</td>
+      <td>0.0038</td>
+      <td>0.0040</td>
+    </tr>
+    <tr>
+      <td>fibroblast -> endothelial cell of artery | COL1A2:CD93</td>
+      <td>23</td>
+      <td>+2.92</td>
+      <td>0.0036</td>
+      <td>0.0062</td>
+      <td>0.0054</td>
+    </tr>
+    <tr>
+      <td>fibroblast -> vascular associated smooth muscle cell | COL1A1:ITGA1_ITGB1</td>
+      <td>25</td>
+      <td>+3.14</td>
+      <td>0.0047</td>
+      <td>0.0062</td>
+      <td>0.0040</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<figure>
+  <img src="figures/fig03_compositional_and_ccc.png" alt="Donor-level CLR compositional shift and LIANA cell-cell communication audit" onclick="openLightbox(this.src)">
+  <figcaption><strong>Figure 4.</strong> Compositional and cell-cell communication audit (<code>N=26</code> true patients). (A) Donor-level proportions of the top six shifting lineages, annotating outlier donor <code>Caetano 38</code> (<code>72.2%</code> plasma cells). (B) CLR OLS effect-size forest plot comparing <code>C1</code> (<code>N=26</code>) and leave-out <code>Caetano 38</code> (<code>N=25</code>). (C) Differential top-500 <code>LIANA</code> sender-receiver edge counts (Periodontitis minus Normal). (D) Top 12 donor-replicated ligand-receptor axes. Vector SVG: <a href="figures/fig03_compositional_and_ccc.svg">download SVG</a>.</figcaption>
+</figure>
+
+<h2 id="sec5">5. Hypothesis Audit &amp; 4-Tier Verdicts</h2>
+<p>Applying the four-tier verdict taxonomy across headline claims (<code>4</code>), lineage DE modules (<code>6</code>), CLR compositional parts (<code>24</code>), and the top <code>20</code> donor-replicated L-R axes (out of <code>228</code> tested) yielded <code>ROBUST = 30</code>, <code>CONTEXT_OR_PROXY_DEPENDENT = 8</code>, <code>FRAGILE = 1</code>, and <code>ARTIFACT_OR_CONFOUNDED = 15</code>. Representative claim and lineage verdicts appear below.</p>
+
+<div class="table-wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Domain</th>
+      <th>Entity / Claim</th>
+      <th>Primary Evidence</th>
+      <th>Verdict</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Headline Claim</td>
+      <td>Cell-level Wilcoxon severely inflates FPs vs donor-level PyDESeq2</td>
+      <td>fibroblast null med FP: 9387.5 vs 0.0</td>
+      <td><span class="badge robust">ROBUST</span></td>
+    </tr>
+    <tr>
+      <td>Headline Claim</td>
+      <td>Both Harmony and scVI improve scIB Total vs unintegrated PCA with Batch vs Bio trade-off</td>
+      <td>PCA 0.5845 -> Harmony 0.6596 / scVI 0.6597</td>
+      <td><span class="badge robust">ROBUST</span></td>
+    </tr>
+    <tr>
+      <td>Headline Claim</td>
+      <td>Plasma-cell enrichment is sensitive to single donor Caetano 38 (72.2% plasma)</td>
+      <td>CLR beta 1.616 | FDR 0.0313 -> 0.0662</td>
+      <td><span class="badge context">CONTEXT DEPENDENT</span></td>
+    </tr>
+    <tr>
+      <td>Headline Claim</td>
+      <td>Stromal/vascular-to-immune COL1A1/SELE axes replicate across all 3 nested donor models</td>
+      <td>29 / 228 union L-R axes FDR<0.05 in 3/3 nested checks</td>
+      <td><span class="badge robust">ROBUST</span></td>
+    </tr>
+    <tr>
+      <td>DE Lineage Module</td>
+      <td>fibroblast (true-pt PyDESeq2)</td>
+      <td>222 DEGs (|LFC|>=1); min ρ=0.928</td>
+      <td><span class="badge robust">ROBUST</span></td>
+    </tr>
+    <tr>
+      <td>DE Lineage Module</td>
+      <td>endothelial cell of venule (true-pt PyDESeq2)</td>
+      <td>220 DEGs (|LFC|>=1); min ρ=0.938</td>
+      <td><span class="badge robust">ROBUST</span></td>
+    </tr>
+    <tr>
+      <td>DE Lineage Module</td>
+      <td>plasma cell (true-pt PyDESeq2)</td>
+      <td>535 DEGs (|LFC|>=1); min ρ=0.958</td>
+      <td><span class="badge robust">ROBUST</span></td>
+    </tr>
+    <tr>
+      <td>DE Lineage Module</td>
+      <td>keratinocyte (true-pt PyDESeq2)</td>
+      <td>438 DEGs (|LFC|>=1); min ρ=0.882</td>
+      <td><span class="badge robust">ROBUST</span></td>
+    </tr>
+    <tr>
+      <td>DE Lineage Module</td>
+      <td>helper T cell (true-pt PyDESeq2)</td>
+      <td>33 DEGs (|LFC|>=1); min ρ=0.904</td>
+      <td><span class="badge robust">ROBUST</span></td>
+    </tr>
+    <tr>
+      <td>DE Lineage Module</td>
+      <td>macrophage (true-pt PyDESeq2)</td>
+      <td>9 DEGs (|LFC|>=1); min ρ=0.867</td>
+      <td><span class="badge fragile">FRAGILE</span></td>
+    </tr>
+  </tbody>
+</table></div>
+
+<figure>
+  <img src="figures/fig04_hypothesis_audit_summary.png" alt="Sensitivity audit summary" onclick="openLightbox(this.src)">
+  <figcaption><strong>Figure 5.</strong> Sensitivity audit summary. (A) Four-tier verdict counts across audited domains. (B) Median donor-label permutation null false positives as a percentage of tested genes in <code>fibroblast</code> (<code>12,930</code> genes) and <code>keratinocyte</code> (<code>11,209</code> genes). Vector SVG: <a href="figures/fig04_hypothesis_audit_summary.svg">download SVG</a>.</figcaption>
+</figure>
+
+<h2 id="sec6">6. Limitations and Untested Space</h2>
+<h3>Pre-Modeling Blind Spots</h3>
+<ul>
+  <li>No raw FASTQ/BAM genotypes are available to independently SNP-fingerprint same-sex biopsy pairs beyond transcriptomic correlation.</li>
+  <li>Upstream ambient RNA removal (SoupX/CellBender) and doublet removal (Scrublet) cannot be fully audited from pre-filtered CELLxGENE counts alone.</li>
+  <li>Clinical severity covariates (probing depth, bleeding on probing, smoking status, systemic comorbidities) are not recorded in the CELLxGENE metadata.</li>
+  <li>Tooth region / site metadata has substantial missingness ('N/A') in Caetano periodontitis and several Williams samples.</li>
+</ul>
+<h3>Analytical Untested Space</h3>
+<ul>
+  <li>Mechanistic causality of COL1A1/CD93, COL1A1/CD44, and SELE/CD44 axes cannot be proved from observational scRNA-seq alone; requires spatial colocalization / perturbation validation.</li>
+  <li>Transcriptome-derived L-R scores do not measure secreted protein abundance, receptor glycosylation, or post-translational activation.</li>
+  <li>Clinical severity covariates (pocket depth, bleeding on probing, smoking, diabetes, age-matching across Caetano/Pagella) are absent in CELLxGENE metadata.</li>
+  <li>Minor cuDNN nondeterminism on Blackwell RTX 5060 may introduce small floating-point shifts across scVI reruns despite explicit seeds.</li>
+</ul>
+
+<div class="doc-footer">
+  Generated reproducibly by <code>src/06_build_report.py</code> from <code>results/tables/key_metrics.json</code> (schema <code>3.0</code>, <code>2026-12-30T16:41:50.046156+00:00</code>).
+  Source dataset: Easter et al., <em>Nature Communications</em> (2024), DOI <code>10.1038/s41467-024-49037-y</code>, <code>CC-BY-4.0</code>.
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightbox-img" src="" alt="Enlarged figure">
+</div>
+<script>
+  function openLightbox(src) {
+    document.getElementById("lightbox-img").src = src;
+    document.getElementById("lightbox").classList.add("open");
+  }
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") document.getElementById("lightbox").classList.remove("open");
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+{
+  "schema_version": "3.0",
+  "stage": "00_5_preflight_env_and_budget",
+  "checked_at_utc": "2026-12-30T14:29:02.559574+00:00",
+  "file": "data\\raw\\periodontitis_meta_atlas.h5ad",
+  "shape": {
+    "n_obs": 105918,
+    "n_vars": 35369,
+    "raw_shape": [
+      105918,
+      35369
+    ],
+    "nnz_loaded": 138928204
+  },
+  "obs_columns": [
+    "tissue_ontology_term_id",
+    "suspension_type",
+    "cell_type_ontology_term_id",
+    "Annotated Cell Sets",
+    "Study",
+    "GSE",
+    "Sample ID",
+    "assay_ontology_term_id",
+    "Tooth Type",
+    "Anterior vs Posterior",
+    "Tooth #/Region",
+    "disease_ontology_term_id",
+    "sex_ontology_term_id",
+    "self_reported_ethnicity_ontology_term_id",
+    "development_stage_ontology_term_id",
+    "donor_id",
+    "is_primary_data",
+    "tissue_type",
+    "cell_type",
+    "assay",
+    "disease",
+    "sex",
+    "tissue",
+    "self_reported_ethnicity",
+    "development_stage",
+    "observation_joinid"
+  ],
+  "var_columns": [
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+  ],
+  "layers_keys": [],
+  "obsm_keys": [
+    "X_pca",
+    "X_umap"
+  ],
+  "candidate_batch_columns": [
+    "Study",
+    "Sample ID",
+    "inferred_study"
+  ],
+  "has_raw": true,
+  "raw_count_source": "raw.X",
+  "scale_checks": [
+    {
+      "label": "X",
+      "is_sparse": true,
+      "format": "csr",
+      "dtype": "float32",
+      "sampled_cells": 2000,
+      "n_nonzero_sampled": 2271936,
+      "min": 0.167841,
+      "max": 8.932214,
+      "neg_count": 0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "exact_integer_fraction": 0.0,
+      "is_raw_integer_counts_like": false
+    },
+    {
+      "label": "raw.X",
+      "is_sparse": true,
+      "format": "csr",
+      "dtype": "float32",
+      "sampled_cells": 2000,
+      "n_nonzero_sampled": 2271936,
+      "min": 1.0,
+      "max": 2510.0,
+      "neg_count": 0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "exact_integer_fraction": 1.0,
+      "is_raw_integer_counts_like": true
+    }
+  ],
+  "donor_column": "donor_id",
+  "n_unique_donors": 34,
+  "donors_per_disease": {
+    "gingivitis": 4,
+    "periodontitis": 10,
+    "normal": 20
+  },
+  "assay_x_disease_donors": {
+    "10x 3' v2": {
+      "gingivitis": 0,
+      "normal": 15,
+      "periodontitis": 1
+    },
+    "10x 3' v3": {
+      "gingivitis": 4,
+      "normal": 5,
+      "periodontitis": 9
+    }
+  },
+  "study_x_disease_donors": {
+    "Caetano": {
+      "gingivitis": 0,
+      "normal": 2,
+      "periodontitis": 2
+    },
+    "Huang": {
+      "gingivitis": 4,
+      "normal": 0,
+      "periodontitis": 0
+    },
+    "Pagella": {
+      "gingivitis": 0,
+      "normal": 5,
+      "periodontitis": 0
+    },
+    "Williams": {
+      "gingivitis": 0,
+      "normal": 13,
+      "periodontitis": 8
+    }
+  },
+  "study_x_assay_donors": {
+    "Caetano": {
+      "10x 3' v2": 0,
+      "10x 3' v3": 4
+    },
+    "Huang": {
+      "10x 3' v2": 0,
+      "10x 3' v3": 4
+    },
+    "Pagella": {
+      "10x 3' v2": 5,
+      "10x 3' v3": 0
+    },
+    "Williams": {
+      "10x 3' v2": 11,
+      "10x 3' v3": 10
+    }
+  },
+  "n_unique_cell_types": 27,
+  "cell_type_counts": {
+    "fibroblast": 17533,
+    "endothelial cell of venule": 15819,
+    "plasma cell": 12335,
+    "keratinocyte": 9699,
+    "helper T cell": 7997,
+    "T cell": 6291,
+    "capillary endothelial cell": 4011,
+    "mast cell": 3825,
+    "pericyte": 3322,
+    "B cell": 3248,
+    "endothelial cell of artery": 3117,
+    "vascular associated smooth muscle cell": 3001,
+    "conventional dendritic cell": 2188,
+    "macrophage": 2129,
+    "neutrophil": 1836,
+    "endothelial cell of lymphatic vessel": 1831,
+    "mucosal-associated invariant T cell": 1617,
+    "gamma-delta T cell": 1249,
+    "natural killer cell": 1235,
+    "mature NK T cell": 1043,
+    "regulatory T cell": 1018,
+    "T-helper 17 cell": 625,
+    "plasmacytoid dendritic cell": 605,
+    "Langerhans cell": 149,
+    "melanocyte": 127,
+    "Schwann cell": 49,
+    "Merkel cell": 19
+  },
+  "donor_cells_summary": {
+    "min": 348,
+    "q25": 1591.0,
+    "median": 2739.0,
+    "q75": 4776.75,
+    "max": 8154
+  },
+  "umi_summary": {
+    "per_cell_min": 441.0,
+    "per_cell_median": 2412.5,
+    "per_cell_max": 145038.0,
+    "per_donor_median_total_umi": 10335580.0,
+    "per_donor_min_total_umi": 530957.0,
+    "per_donor_max_total_umi": 40528768.0
+  },
+  "ram_budget": {
+    "limit_gb": 10.0,
+    "baseline_rss_gb": 0.5131,
+    "after_csr_float32_rss_gb": 1.5977,
+    "peak_rss_gb": 1.5977,
+    "within_budget": true
+  },
+  "cuda": {
+    "available": true,
+    "torch_version": "2.11.0+cu128",
+    "cuda_version": "12.8",
+    "device_count": 1,
+    "device_name": "NVIDIA GeForce RTX 5060",
+    "compute_capability": "12.0",
+    "matmul_1024_ok": true,
+    "matmul_checksum": -37.348091
+  },
+  "versions": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "scanpy": "1.11.5",
+    "anndata": "0.11.3",
+    "scvi-tools": "1.5.3",
+    "harmonypy": "0.2.0",
+    "pydeseq2": "0.7.0",
+    "scib-metrics": "0.6.3",
+    "liana": "1.10.0",
+    "statsmodels": "0.15.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "psutil": "7.2.2",
+    "pytest": "9.2.0",
+    "h5py": "3.16.0"
+  },
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 0,
+    "MINOR": 0
+  },
+  "blockers": [],
+  "warnings": []
+}

@@ -1,0 +1,31 @@
+donor_id,true_patient_id,disease,Study,assay,sex,sex_inferred,development_stage,audit_flags,reported_sex,xist_log2cpm,y_median_log2cpm,inferred_sex_status,sex_audit_flag,total_reads,detected_genes,pc1_z,pc2_z,library_qc_flag
+Caetano_GSE152042_GSM4600896,Caetano_GSE152042_GSM4600896,normal,Caetano,10x 3' v3,male,male,adult stage,,Male,0.0,6.835,Male,CONCORDANT,4251686.0,4985.0,0.05,1.79,PASS
+Caetano_GSE152042_GSM4600897,Caetano_GSE152042_GSM4600897,normal,Caetano,10x 3' v3,female,male,adult stage,FLAG_SEX_MISMATCH;,Female,0.187,5.938,Male,FLAG_SEX_MISMATCH,21721861.0,4994.0,0.51,0.69,PASS
+Caetano_GSE152042_GSM4600898,Caetano_GSE152042_GSM4600898,periodontitis,Caetano,10x 3' v3,male,female,adult stage,FLAG_SEX_MISMATCH;,Male,9.144,0.0,Female,FLAG_SEX_MISMATCH,28570353.0,4995.0,1.42,2.24,PASS
+Caetano_GSE152042_GSM4600899,Caetano_GSE152042_GSM4600899,periodontitis,Caetano,10x 3' v3,male,male,adult stage,FLAG_EXTREME_PCA_OUTLIER;,Male,0.0,5.481,Male,CONCORDANT,39242873.0,4979.0,12.54,0.67,FLAG_EXTREME_PCA_OUTLIER
+Pagella_GSE161267_GSM4904134,Pagella_GSE161267_GSM4904134,normal,Pagella,10x 3' v2,unknown,female,young adult stage,FLAG_LOW_LIBRARY_DEPTH;,MISSING,8.456,0.0,Female,IMPUTED_MISSING,482491.0,4961.0,2.02,-0.62,FLAG_LOW_LIBRARY_DEPTH
+Pagella_GSE161267_GSM4904135,Pagella_GSE161267_GSM4904135,normal,Pagella,10x 3' v2,unknown,female,young adult stage,FLAG_LOW_LIBRARY_DEPTH;,MISSING,8.963,0.0,Female,IMPUTED_MISSING,761185.0,4971.0,-0.08,-0.69,FLAG_LOW_LIBRARY_DEPTH
+Pagella_GSE161267_GSM4904136,Pagella_GSE161267_GSM4904136,normal,Pagella,10x 3' v2,unknown,female,young adult stage,,MISSING,8.324,0.0,Female,IMPUTED_MISSING,2009538.0,4945.0,0.29,-0.56,PASS
+Pagella_GSE161267_GSM4904137,Pagella_GSE161267_GSM4904137,normal,Pagella,10x 3' v2,unknown,female,young adult stage,,MISSING,7.425,0.0,Female,IMPUTED_MISSING,9076390.0,4993.0,4.38,-1.47,PASS
+Pagella_GSE161267_GSM4904138,Pagella_GSE161267_GSM4904138,normal,Pagella,10x 3' v2,unknown,mixed_sex_pool,young adult stage,FLAG_DUAL_POSITIVE_CONTAMINATION;FLAG_LOW_LIBRARY_DEPTH;,MISSING,6.655,5.75,Dual_Positive_Suspected_Contamination,FLAG_DUAL_POSITIVE_CONTAMINATION,1022476.0,4942.0,-0.68,0.07,FLAG_LOW_LIBRARY_DEPTH
+Williams_GSE164241_GSM5005048,Williams_GSE164241_GSM5005048,normal,Williams,10x 3' v2,female,female,31-year-old stage,,Female,8.44,0.0,Female,CONCORDANT,7781418.0,4992.0,-0.54,-0.34,PASS
+Williams_GSE164241_GSM5005049,Williams_GSE164241_GSM5005049,normal,Williams,10x 3' v2,female,female,51-year-old stage,,Female,8.103,0.0,Female,CONCORDANT,9276196.0,4993.0,0.2,-0.6,PASS
+Williams_GSE164241_GSM5005050,Williams_GSE164241_GSM5005050,normal,Williams,10x 3' v2,female,female,61-year-old stage,,Female,8.328,0.0,Female,CONCORDANT,6618349.0,4990.0,-0.51,-0.49,PASS
+Williams_GSE164241_GSM5005051,Williams_GSE164241_GSM5005051,normal,Williams,10x 3' v2,female,female,37-year-old stage,,Female,8.591,0.0,Female,CONCORDANT,4537013.0,4990.0,-0.18,-0.27,PASS
+Williams_GSE164241_GSM5005052,Williams_GSE164241_GSM5005052,normal,Williams,10x 3' v2,female,female,57-year-old stage,,Female,8.947,0.0,Female,CONCORDANT,16260556.0,4997.0,-1.04,-0.2,PASS
+Williams_GSE164241_GSM5005053,Williams_GSE164241_GSM5005053,normal,Williams,10x 3' v2,female,female,35-year-old stage,,Female,8.332,0.0,Female,CONCORDANT,10188609.0,4994.0,0.06,-0.35,PASS
+Williams_GSE164241_GSM5005054,Williams_GSE164241_GSM5005054,normal,Williams,10x 3' v2,female,female,22-year-old stage,,Female,8.483,0.0,Female,CONCORDANT,5265791.0,4967.0,-0.05,-0.49,PASS
+Williams_GSE164241_GSM5005055,Williams_GSE164241_GSM5005055,normal,Williams,10x 3' v2,female,female,24-year-old stage,,Female,7.912,0.0,Female,CONCORDANT,19528890.0,4997.0,1.21,-0.31,PASS
+Williams_GSE164241_GSM5005056,Williams_GSE164241_GSM5005056,normal,Williams,10x 3' v2,female,female,39-year-old stage,,Female,9.369,0.0,Female,CONCORDANT,4557417.0,4996.0,-0.71,0.0,PASS
+Williams_GSE164241_GSM5005057,Williams_GSE164241_GSM5005057,normal,Williams,10x 3' v2,female,female,21-year-old stage,,Female,8.607,0.0,Female,CONCORDANT,9437113.0,4994.0,-0.67,-0.18,PASS
+Williams_GSE164241_GSM5005058,Williams_PD134,periodontitis,Williams,10x 3' v2,male,male,44-year-old stage,,Male,0.0,6.326,Male,CONCORDANT,3079342.0,4994.0,1.84,1.1,PASS
+Williams_GSE164241_GSM5005059,Williams_PD153,periodontitis,Williams,10x 3' v3,female,female,42-year-old stage,,Female,9.384,0.0,Female,CONCORDANT,8649722.0,4997.0,-1.83,1.45,PASS
+Williams_GSE164241_GSM5005060,Williams_PD161,periodontitis,Williams,10x 3' v3,female,female,34-year-old stage,,Female,8.882,0.0,Female,CONCORDANT,3350136.0,4993.0,-0.47,1.61,PASS
+Williams_GSE164241_GSM5005061,Williams_PD161,periodontitis,Williams,10x 3' v3,female,female,34-year-old stage,DUPLICATE_SUBJECT_DRAW;,,,,,,,,,,
+Williams_GSE164241_GSM5005062,Williams_PD164,periodontitis,Williams,10x 3' v3,male,male,45-year-old stage,,Male,0.104,5.697,Male,CONCORDANT,26671526.0,5000.0,2.36,1.01,PASS
+Williams_GSE164241_GSM5177039,Williams_GSE164241_GSM5177039,normal,Williams,10x 3' v3,male,male,28-year-old stage,,Male,0.069,7.596,Male,CONCORDANT,20287255.0,4997.0,-2.02,1.16,PASS
+Williams_GSE164241_GSM5177040,Williams_GSE164241_GSM5177040,normal,Williams,10x 3' v3,male,male,21-year-old stage,,Male,0.098,6.462,Male,CONCORDANT,28476216.0,5000.0,-0.3,1.15,PASS
+Williams_GSE164241_GSM5177041,Williams_GSE164241_GSM5177041,normal,Williams,10x 3' v3,male,male,32-year-old stage,,Male,0.0,6.379,Male,CONCORDANT,10642133.0,4998.0,0.0,1.3,PASS
+Williams_GSE164241_GSM5177042,Williams_PD164,periodontitis,Williams,10x 3' v3,male,male,45-year-old stage,DUPLICATE_SUBJECT_DRAW;,,,,,,,,,,
+Williams_GSE164241_GSM5177043,Williams_PD164,periodontitis,Williams,10x 3' v3,male,male,45-year-old stage,DUPLICATE_SUBJECT_DRAW;,,,,,,,,,,
+Williams_GSE164241_GSM5177044,Williams_PD170,periodontitis,Williams,10x 3' v3,female,female,38-year-old stage,,Female,8.994,0.0,Female,CONCORDANT,26597762.0,4996.0,2.65,1.56,PASS
